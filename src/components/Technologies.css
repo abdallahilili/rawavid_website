@@ -1,30 +1,19 @@
-/* Un cadre en pointillés par catégorie, des tuiles avec les logos, le nom de la catégorie en dessous. */
+/* Un cadre en pointillés par catégorie, des tuiles avec les logos, le nom de la catégorie en dessous.
+   Sous 1100 px : une seule rangée par catégorie, pour que la section reste courte. Au-delà : deux rangées de trois. */
 .tech {
   display: grid;
   align-items: start;
   justify-items: center;
-  gap: var(--space-4) var(--space-3);
+  gap: var(--space-2) var(--space-3);
   grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 640px) {
-  .tech {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .tech {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 .tech__group {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--space-1);
+  gap: 4px;
   width: 100%;
-  max-width: 340px;
+  max-width: 440px;
 }
 
 .tech__label {
@@ -34,17 +23,23 @@
 }
 
 .tech__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  padding: var(--space-2);
+  --tile-gap: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--tile-gap);
+  padding: var(--space-1);
   border: 2px dashed color-mix(in srgb, var(--navy) 20%, transparent);
   border-radius: var(--radius-md);
 }
 
+/* Six par rangée au plus : une catégorie de cinq garde la même taille de tuile, centrée. */
 .tech__tile {
   display: grid;
+  flex: 1 1 0;
   place-items: center;
+  min-width: 0;
+  max-width: calc((100% - 5 * var(--tile-gap)) / 6);
   aspect-ratio: 1;
   background: var(--white);
   border: 1px solid var(--line);
@@ -52,7 +47,41 @@
 }
 
 .tech__tile img {
-  width: 56%;
-  height: 56%;
+  width: 62%;
+  height: 62%;
   object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .tech {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .tech {
+    gap: var(--space-4) var(--space-3);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tech__group {
+    gap: var(--space-1);
+    max-width: 340px;
+  }
+
+  .tech__list {
+    --tile-gap: var(--space-2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--space-2);
+  }
+
+  .tech__tile {
+    max-width: none;
+  }
+
+  .tech__tile img {
+    width: 56%;
+    height: 56%;
+  }
 }
