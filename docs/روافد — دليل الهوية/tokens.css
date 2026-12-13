@@ -1,0 +1,71 @@
+/* روافد — دليل الهوية — generated from tokens.json */
+:root, [data-theme="light"] {
+  --navy: #172d49; /* الكحلي الأساسي — جسم الشعار، العناوين، النص الرئيسي، الخلفيات الداكنة. نص على paper وivory يتجاوز 12:1. */
+  --technical-blue: #315b78; /* الأزرق التقني — السطر الثاني من الشعار «للخدمات الرقمية»، الروابط، العناوين الفرعية. نص على ivory ≈ 6:1. */
+  --desert-sand: #c5a875; /* الذهبي الرملي — الرافد في الشعار، الفواصل، اللمسات. لا يُستعمل نصاً على الخلفيات الفاتحة (تباين ≈ 2:1)؛ نصاً على navy فقط (≈ 6:1). */
+  --warm-ivory: #f1ebdd; /* العاجي الدافئ — بطاقات وأقسام بارزة على paper، ونص على navy. */
+  --paper: #fbf9f4; /* خلفية الصفحات والوثائق. */
+  --white: #ffffff; /* خلفية النماذج والجداول والطباعة. */
+  --ink-muted: #4a5560; /* نص ثانوي، تعليقات، تواريخ — على paper وivory ≈ 7:1. */
+  --neutral-grey: #8b9299; /* الرمادي المحايد — حدود العناصر المعطّلة والأيقونات الثانوية. لا يُستعمل لنص أساسي (≈ 3:1 على الأبيض). */
+  --line: #e2dacb; /* خطوط الفصل وحدود البطاقات على paper. */
+}
+:root {
+  --space-1: 8px; /* بين السطر وتسميته، بين الأيقونة ونصها. */
+  --space-2: 16px; /* حشو الأزرار، بين عناصر القائمة. */
+  --space-3: 24px; /* حشو البطاقات، بين الفقرات. */
+  --space-4: 40px; /* بين الأقسام. */
+  --space-5: 64px; /* هوامش الصفحة. */
+  --radius-sm: 8px; /* الأزرار وحقول الإدخال. */
+  --radius-md: 16px; /* البطاقات. */
+  --radius-lg: 22%; /* أيقونة التطبيق — نسبة من الضلع. */
+  --font-sans: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  --text-display: 700 72px/80px var(--font-sans);
+  --text-h1: 700 40px/52px var(--font-sans);
+  --text-h2: 700 26px/36px var(--font-sans);
+  --text-body: 400 16px/28px var(--font-sans);
+  --text-small: 400 14px/22px var(--font-sans);
+  --text-latin-label: 600 13px/18px var(--font-sans);
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 80px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.latin-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}

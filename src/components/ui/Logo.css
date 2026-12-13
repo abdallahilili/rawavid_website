@@ -1,0 +1,65 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  line-height: 1;
+}
+
+.logo__mark {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+
+.logo__divider {
+  width: 2px;
+  align-self: stretch;
+  min-height: 48px;
+  background: var(--desert-sand);
+}
+
+.logo__text {
+  display: grid;
+  gap: 4px;
+  text-align: start;
+}
+
+.logo__name {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.logo__sub {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--technical-blue);
+}
+
+.logo__latin {
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.logo--reversed .logo__name {
+  color: var(--warm-ivory);
+}
+
+.logo--reversed .logo__sub,
+.logo--reversed .logo__latin {
+  color: var(--on-navy-muted);
+}
+
+/* Sur très petit écran, seul le symbole reste (le guide autorise le symbole seul). */
+@media (max-width: 479px) {
+  .site-header .logo__divider,
+  .site-header .logo__text {
+    display: none;
+  }
+}

@@ -1,0 +1,324 @@
+/* Base : reset, typographie du guide, mise en page, boutons. Les entrées au scroll sont faites avec GSAP (src/lib/motion.ts).
+   Propriétés logiques partout : le même CSS sert l'arabe (RTL) et le français / l'anglais (LTR). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--space-2));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font: 400 16px/28px var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--technical-blue);
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--technical-blue);
+  outline-offset: 2px;
+}
+
+.on-navy :focus-visible {
+  outline-color: var(--desert-sand);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  top: -100px;
+  z-index: 200;
+  padding: var(--space-1) var(--space-2);
+  background: var(--navy);
+  color: var(--warm-ivory);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-1);
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Typographie (échelle du guide, adaptée aux petits écrans) */
+.t-display {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+.t-h1 {
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.t-h2 {
+  font-size: clamp(22px, 2.6vw, 26px);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.t-small {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* Surtitre de section. Le grand espacement des capitales latines est réservé au latin :
+   en arabe il casserait la liaison des lettres. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--technical-blue);
+}
+
+.eyebrow::before {
+  content: "";
+  width: var(--space-3);
+  height: 2px;
+  background: var(--desert-sand);
+  /* --line (0 à 1) est animée par GSAP à l'entrée de la section : le filet se trace depuis le début de ligne. */
+  transform: scaleX(var(--line, 1));
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .eyebrow::before {
+  transform-origin: right center;
+}
+
+html:not([lang="ar"]) .eyebrow {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.on-navy .eyebrow {
+  color: var(--desert-sand);
+}
+
+/* Mise en page */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.section {
+  --section-bg: var(--paper);
+  padding-block: var(--section-y);
+}
+
+.section--white {
+  --section-bg: var(--white);
+  background: var(--white);
+}
+
+.section--ivory {
+  --section-bg: var(--warm-ivory);
+  background: var(--warm-ivory);
+}
+
+.section--navy {
+  --section-bg: var(--navy);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+/* Séparation entre deux sections : une vague à la couleur de la section qui arrive, doublée d'un filet sable
+   (les affluents). Posée au-dessus de la section, elle mord sur la marge basse de la précédente. */
+:root {
+  --flow-h: clamp(32px, 5vw, 64px);
+}
+
+.section,
+.section--navy {
+  position: relative;
+}
+
+.section::before,
+.section::after,
+.section--navy::before,
+.section--navy::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  height: var(--flow-h);
+  pointer-events: none;
+  mask-size: max(100%, 720px) 100%;
+  mask-repeat: repeat-x;
+}
+
+.section::before,
+.section--navy::before {
+  background: var(--section-bg);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 48C180 12 540 12 720 48S1260 84 1440 48V80H0Z'/%3E%3C/svg%3E");
+}
+
+.section::after,
+.section--navy::after {
+  background: var(--desert-sand);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 38C180 2 540 2 720 38S1260 74 1440 38V42C1260 78 900 78 720 42S180 6 0 42Z'/%3E%3C/svg%3E");
+}
+
+/* Une vague sur deux est retournée. */
+.section:nth-of-type(even)::before,
+.section:nth-of-type(even)::after {
+  transform: scaleX(-1);
+}
+
+/* Sous le Hero, pas de filet : il croiserait la ligne de progression fixée en bas de l'écran. */
+#about::after {
+  display: none;
+}
+
+/* La vague glisse avec le défilement (là où le navigateur le permet, et sauf mouvement réduit). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section::before,
+    .section::after,
+    .section--navy::before,
+    .section--navy::after {
+      animation: flow linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes flow {
+  to {
+    mask-position: 480px 0;
+  }
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 720px;
+  margin-block-end: var(--space-4);
+}
+
+.section--navy .muted {
+  color: var(--on-navy-muted);
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 48px;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--navy);
+  color: var(--warm-ivory);
+}
+
+.btn--primary:hover {
+  background: var(--technical-blue);
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.btn--secondary:hover {
+  background: var(--warm-ivory);
+}
+
+.btn--on-navy {
+  background: var(--desert-sand);
+  color: var(--navy);
+}
+
+.btn--on-navy:hover {
+  background: var(--warm-ivory);
+}
+
+.btn:disabled {
+  background: var(--line);
+  border-color: transparent;
+  color: var(--neutral-grey);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#007AFF"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Cairo,sans-serif" font-size="14" font-weight="700" fill="white">R</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="روافد"><rect width="100" height="100" rx="22" fill="#172D49"></rect><g transform="translate(20 20) scale(0.6)"><defs><mask id="g" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"></rect><path d="M94 34 C92 58 78 76 46 86 C62 72 74 56 80 34 Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"></path></mask></defs><path d="M48 8 L74 14 V40 C74 64 52 84 10 94 C36 78 48 62 48 40 Z" fill="#FFFFFF" mask="url(#g)"></path><path d="M94 34 C92 58 78 76 46 86 C62 72 74 56 80 34 Z" fill="#C5A875"></path></g></svg>

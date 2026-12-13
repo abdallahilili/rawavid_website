@@ -1,0 +1,133 @@
+/* Bandeau de partenaires : défilement horizontal continu, logos en niveaux de gris.
+   Au survol (ou au focus clavier) : le défilement s'arrête, le logo survolé retrouve ses couleurs
+   et son nom apparaît. */
+
+.marquee {
+  --tile-w: 220px;
+  --gap: var(--space-3);
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 40s linear infinite;
+}
+
+/* En RTL la piste démarre au bord droit : elle avance donc vers la droite. */
+html[dir="rtl"] .marquee__track {
+  animation-name: marquee-rtl;
+}
+
+/* On avance d'une copie sur COPIES (4) : 25 % de la largeur de la piste. */
+@keyframes marquee-ltr {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(25%);
+  }
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+/* Le padding final donne à chaque copie la même largeur que (tuiles + espaces) : raccord exact. */
+.marquee__group {
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  padding-inline-end: var(--gap);
+}
+
+.partner {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-1);
+  flex: none;
+  width: var(--tile-w);
+  height: 200px;
+  padding: var(--space-3) var(--space-2) var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+
+.partner:hover {
+  border-color: var(--navy);
+}
+
+.partner__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner__logo img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.partner:hover .partner__logo img {
+  filter: none;
+  opacity: 1;
+}
+
+/* La place du nom est toujours réservée : l'afficher au survol ne déplace rien. */
+.partner__name {
+  min-height: 44px;
+  text-align: center;
+  color: var(--navy);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.partner:hover .partner__name {
+  opacity: 1;
+}
+
+/* Écrans tactiles : pas de survol possible, les noms restent donc toujours visibles. */
+@media (hover: none) {
+  .partner__name {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 479px) {
+  .marquee {
+    --tile-w: 180px;
+  }
+}
+
+/* Mouvement réduit : plus de défilement. Une seule copie, en grille centrée. */
+@media (prefers-reduced-motion: reduce) {
+  /* Le sélecteur html[dir="rtl"] est plus spécifique que .marquee__track : il faut le répéter ici. */
+  .marquee__track,
+  html[dir="rtl"] .marquee__track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-inline: var(--page-margin);
+  }
+
+  .marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

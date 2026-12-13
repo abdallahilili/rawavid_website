@@ -1,103 +1,87 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { Globe, Menu, X } from 'lucide-react';
+import { useHeaderScroll } from '../hooks/useHeaderScroll';
+import Logo from './ui/Logo';
+import LanguageSwitcher from './LanguageSwitcher';
+import './Navbar.css';
+
+// Sections suivies pour la mise en évidence du lien actif (toutes celles qui ont un lien dans la barre).
+const SECTION_IDS = ['services', 'products', 'partners', 'process'] as const;
 
 export default function Navbar() {
-  const { t, locale, setLocale } = useI18n();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    setMenuOpen(false);
-  };
-
-  const navLinks = [
-    { label: t.nav.services, id: 'services' },
-    { label: t.nav.technologies, id: 'technologies' },
-    { label: t.nav.process, id: 'process' },
-    { label: t.nav.about, id: 'whyus' },
-    { label: t.nav.projects, id: 'portfolio' },
+  const links = [
+    { href: '#services', label: t.nav.services },
+    { href: '#products', label: t.nav.products },
+    { href: '#partners', label: t.nav.partners },
+    { href: '#process', label: t.nav.process },
   ];
+  const { headerRef, active } = useHeaderScroll<HTMLElement>(SECTION_IDS);
+  const current = (href: string) => (href.slice(1) === active ? 'location' : undefined);
+
+  // Échap ferme le menu mobile.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <>
-      <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
-        <div className="container" style={{ width: '100%' }}>
-          <div className="navbar-inner">
-            {/* Logo */}
-            <div className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <img
-                src="/img/svg/rawafid_nav_logo.png"
-                alt="Rawafid"
-                style={{ height: 36, width: 'auto' }}
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-              />
-            </div>
+    <header ref={headerRef} className="site-header">
+      <div className="container site-header__bar">
+        <a className="site-header__logo" href="#top" aria-label="Rawafid" onClick={() => setOpen(false)}>
+          <Logo />
+        </a>
 
-            {/* Desktop nav */}
-            <nav>
-              <ul className="navbar-nav">
-                {navLinks.map((item) => (
-                  <li key={item.id}>
-                    <button className="navbar-link" onClick={() => scrollTo(item.id)}>
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+        <nav className="site-nav" aria-label={t.a11y.mainNav}>
+          <ul className="site-nav__list">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a className="site-nav__link" href={l.href} aria-current={current(l.href)}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-            {/* Actions */}
-            <div className="navbar-actions">
-              <button className="lang-btn" onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}>
-                <Globe size={13} />
-                {locale === 'ar' ? 'English' : 'العربية'}
-              </button>
-
-              <button
-                className="btn-primary"
-                onClick={() => scrollTo('contact')}
-                style={{ padding: '0.5rem 1.25rem', fontSize: '0.825rem', display: 'flex' }}
-              >
-                {t.nav.cta}
-              </button>
-
-              <button
-                className="menu-btn"
-                onClick={() => setMenuOpen((o) => !o)}
-                aria-label="Toggle menu"
-              >
-                {menuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile nav */}
-      <div className={`mobile-nav${menuOpen ? ' open' : ''}`}>
-        {navLinks.map((item) => (
+        <div className="site-header__actions">
+          <LanguageSwitcher />
+          <a className="btn btn--primary site-header__cta" href="#contact">
+            {t.nav.contact}
+          </a>
           <button
-            key={item.id}
-            className="mobile-nav-link"
-            onClick={() => scrollTo(item.id)}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
+            onClick={() => setOpen((v) => !v)}
           >
-            {item.label}
-          </button>
-        ))}
-        <div style={{ marginTop: '0.75rem' }}>
-          <button className="btn-primary" onClick={() => scrollTo('contact')} style={{ width: '100%' }}>
-            {t.nav.cta}
+            {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
       </div>
-    </>
+
+      {open && (
+        <nav id="mobile-menu" className="mobile-menu" aria-label={t.a11y.mainNav}>
+          <ul>
+            {[...links, { href: '#contact', label: t.nav.contact }].map((l) => (
+              <li key={l.href}>
+                <a href={l.href} aria-current={current(l.href)} onClick={() => setOpen(false)}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 }

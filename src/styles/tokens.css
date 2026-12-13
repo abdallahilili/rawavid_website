@@ -1,0 +1,47 @@
+/* روافد — tokens du guide d'identité v1.0 (docs/روافد — دليل الهوية/tokens.css).
+   Seul fichier où les valeurs hexadécimales sont autorisées (voir scripts/check-content.mjs). */
+
+:root {
+  /* Couleurs du guide */
+  --navy: #172d49;
+  --technical-blue: #315b78;
+  --desert-sand: #c5a875; /* Jamais en texte sur fond clair (contraste ~2:1). Texte sur navy seulement. */
+  --warm-ivory: #f1ebdd;
+  --paper: #fbf9f4;
+  --white: #ffffff;
+  --ink-muted: #4a5560;
+  --neutral-grey: #8b9299; /* Éléments secondaires et désactivés, jamais du texte principal. */
+  --line: #e2dacb;
+
+  /* Dérivés pour les surfaces navy (calculés à partir des tokens, aucune nouvelle couleur) */
+  --on-navy: var(--warm-ivory);
+  --on-navy-muted: color-mix(in srgb, var(--warm-ivory) 74%, var(--navy));
+  --line-on-navy: color-mix(in srgb, var(--warm-ivory) 22%, var(--navy));
+
+  /* Espacement (multiples de 8) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --section-y: clamp(var(--space-5), 9vw, calc(var(--space-5) * 1.5)); /* 64 px sur mobile, 96 px dès ~1070 px */
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+
+  /* Typographie */
+  --font-sans: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+
+  /* Mise en page */
+  --container-max: 1200px;
+  --page-margin: clamp(var(--space-3), 5vw, var(--space-5));
+  --header-h: 72px;
+}
+
+/* Dès que le logo affiche son texte (voir Logo.css), l'en-tête est plus haut. Hauteur fixe : le Hero plein écran la retranche. */
+@media (min-width: 480px) {
+  :root {
+    --header-h: 80px;
+  }
+}

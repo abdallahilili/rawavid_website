@@ -1,0 +1,81 @@
+{
+  "manifestVersion": 3,
+  "name": "روافد — دليل الهوية",
+  "namespace": "Rawafid",
+  "files": [
+    "assets/Logos/README.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "rawafid-mark.svg",
+        "rawafid-mark-reversed.svg",
+        "rawafid-mark-black.svg",
+        "rawafid-mark-white.svg",
+        "rawafid-app-icon.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/rawafid-mark.svg",
+          "id": "fe22f4b72f746fd2aee6adb94bb0d9e8"
+        },
+        {
+          "path": "assets/Logos/rawafid-mark-reversed.svg",
+          "id": "4948c9cbed8edda59dae55347ba87a25"
+        },
+        {
+          "path": "assets/Logos/rawafid-mark-black.svg",
+          "id": "1775c2e5f7282dfa8c4c066ad52110de"
+        },
+        {
+          "path": "assets/Logos/rawafid-mark-white.svg",
+          "id": "25ddc5eba7b5778688cef65f86cdfcff"
+        },
+        {
+          "path": "assets/Logos/rawafid-app-icon.svg",
+          "id": "c263cd86d679ef1956923ae2916db656"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/rawafid-app-icon.svg": {
+        "store": "blob",
+        "id": "c263cd86d679ef1956923ae2916db656",
+        "bytes": 672,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/rawafid-mark-black.svg": {
+        "store": "blob",
+        "id": "1775c2e5f7282dfa8c4c066ad52110de",
+        "bytes": 564,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/rawafid-mark-reversed.svg": {
+        "store": "blob",
+        "id": "4948c9cbed8edda59dae55347ba87a25",
+        "bytes": 564,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/rawafid-mark-white.svg": {
+        "store": "blob",
+        "id": "25ddc5eba7b5778688cef65f86cdfcff",
+        "bytes": 564,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/rawafid-mark.svg": {
+        "store": "blob",
+        "id": "fe22f4b72f746fd2aee6adb94bb0d9e8",
+        "bytes": 564,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 2928
+  }
+}

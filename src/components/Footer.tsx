@@ -1,107 +1,54 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n';
+import { company } from '../content/company';
+import Logo from './ui/Logo';
+import LocationWidget from './LocationWidget';
+import './Footer.css';
 
 export default function Footer() {
-  const { t } = useI18n();
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const { t, locale } = useI18n();
 
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-grid">
-          {/* Brand column */}
-          <div>
-            <div className="footer-logo-text">RAWAFID</div>
-            <p className="footer-tagline">{t.footer.tagline}</p>
-            <div className="footer-socials">
-              {[
-                { src: '/img/svg/github.svg', label: 'GitHub' },
-                { src: '/img/svg/twitter.svg', label: 'Twitter' },
-                { src: '/img/svg/linkedin.svg', label: 'LinkedIn' },
-              ].map(({ src, label }) => (
-                <a href="#" className="footer-social" aria-label={label} key={label}>
-                  <img src={src} alt={label} style={{ width: 16, height: 16, filter: 'brightness(0) invert(0.6)' }} />
+    <footer className="footer section--navy on-navy">
+      <div className="container footer__grid">
+        <div className="footer__brand">
+          <Logo tone="reversed" />
+          <p className="footer__tagline">{t.hero.title}</p>
+        </div>
+
+        <div>
+          <h2 className="t-small footer__heading">{t.footer.contactTitle}</h2>
+          <ul className="footer__links footer__contact">
+            <li>
+              <MapPin size={18} aria-hidden="true" />
+              <span>{company.address[locale]}</span>
+            </li>
+            {company.email && (
+              <li>
+                <Mail size={18} aria-hidden="true" />
+                <a href={`mailto:${company.email}`} dir="ltr">
+                  {company.email}
                 </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Company */}
-          <div>
-            <div className="footer-col-heading">{t.footer.company}</div>
-            <ul className="footer-col-links">
-              <li><button className="footer-col-link">{t.footer.links.about}</button></li>
-              <li><button className="footer-col-link">{t.footer.links.team}</button></li>
-              <li><button className="footer-col-link">{t.footer.links.careers}</button></li>
-              <li><button className="footer-col-link">{t.footer.links.blog}</button></li>
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <div className="footer-col-heading">{t.footer.services}</div>
-            <ul className="footer-col-links">
-              <li>
-                <button className="footer-col-link" onClick={() => scrollTo('services')}>
-                  {t.footer.links.web}
-                </button>
               </li>
-              <li>
-                <button className="footer-col-link" onClick={() => scrollTo('services')}>
-                  {t.footer.links.mobile}
-                </button>
+            )}
+            {company.phones.map((phone) => (
+              <li key={phone}>
+                <Phone size={18} aria-hidden="true" />
+                <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} dir="ltr">
+                  {phone}
+                </a>
               </li>
-              <li>
-                <button className="footer-col-link" onClick={() => scrollTo('services')}>
-                  {t.footer.links.consulting}
-                </button>
-              </li>
-              <li>
-                <button className="footer-col-link" onClick={() => scrollTo('services')}>
-                  {t.footer.links.cloud}
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <div className="footer-col-heading">{t.footer.contact}</div>
-            <ul className="footer-col-links">
-              <li>
-                <button className="footer-col-link" onClick={() => scrollTo('contact')}>
-                  {t.footer.links.about}
-                </button>
-              </li>
-              <li>
-                <span className="footer-col-link" style={{ cursor: 'default' }}>
-                  hello@rawafid.mr
-                </span>
-              </li>
-              <li>
-                <span className="footer-col-link" style={{ cursor: 'default' }}>
-                  +222 XX XX XX XX
-                </span>
-              </li>
-              <li>
-                <span className="footer-col-link" style={{ cursor: 'default' }}>
-                  Nouakchott 
-                </span>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+          <LocationWidget />
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="footer-bottom">
-          <span className="footer-copy">{t.footer.copyright} · {t.footer.made_in}</span>
-          <div className="footer-legal">
-            <button className="footer-legal-link">{t.footer.links.privacy}</button>
-            <button className="footer-legal-link">{t.footer.links.terms}</button>
-          </div>
-        </div>
+      <div className="container footer__legal t-small">
+        <span>{company.legalName}</span>
+        <span>
+          © {new Date().getFullYear()} · {t.footer.rights}
+        </span>
       </div>
     </footer>
   );

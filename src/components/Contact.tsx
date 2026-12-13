@@ -1,128 +1,159 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { company } from '../content/company';
+import { buildMailto } from '../lib/mailto';
+import SectionHeader from './ui/SectionHeader';
+import './Contact.css';
+
+interface Channel {
+  Icon: LucideIcon;
+  label: string;
+  /** Une ou plusieurs valeurs (deux numéros de téléphone, par exemple), chacune avec son lien éventuel. */
+  values: { text: string; href?: string }[];
+}
+
+const emptyForm = { name: '', email: '', phone: '', message: '' };
 
 export default function Contact() {
-  const { t } = useI18n();
-  const leftRef = useScrollReveal<HTMLDivElement>();
-  const rightRef = useScrollReveal<HTMLDivElement>();
+  const { t, locale } = useI18n();
+  const channelsRef = useScrollReveal<HTMLUListElement>({ items: '.channel', y: 16 });
+  const formRef = useScrollReveal<HTMLDivElement>();
+  const [form, setForm] = useState(emptyForm);
+  const [opened, setOpened] = useState(false);
 
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const canSendMail = company.email !== '';
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  // Seuls les canaux réellement renseignés dans company.ts sont affichés.
+  const channels: Channel[] = [{ Icon: MapPin, label: t.contact.addressLabel, values: [{ text: company.address[locale] }] }];
+  if (company.email) {
+    channels.push({
+      Icon: Mail,
+      label: t.contact.emailLabel,
+      values: [{ text: company.email, href: `mailto:${company.email}` }],
+    });
+  }
+  if (company.phones.length > 0) {
+    channels.push({
+      Icon: Phone,
+      label: t.contact.phoneLabel,
+      values: company.phones.map((phone) => ({ text: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}` })),
+    });
+  }
+  if (company.whatsapp) {
+    channels.push({
+      Icon: MessageCircle,
+      label: t.contact.whatsappLabel,
+      values: [{ text: company.whatsapp, href: `https://wa.me/${company.whatsapp.replace(/\D/g, '')}` }],
+    });
+  }
+
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setOpened(false);
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Aucun serveur : le formulaire prépare un e-mail dans l'application de messagerie du visiteur.
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
-    setTimeout(() => {
-      setStatus('sent');
-      setForm({ name: '', email: '', phone: '', message: '' });
-      setTimeout(() => setStatus('idle'), 3500);
-    }, 1200);
+    if (!canSendMail) return;
+    window.location.href = buildMailto(company.email, t.contact.form.subject, form);
+    setOpened(true);
   };
 
-  const infoRows = [
-    { Icon: Mail, label: t.contact.info.email_label, val: t.contact.info.email_val },
-    { Icon: Phone, label: t.contact.info.phone_label, val: t.contact.info.phone_val },
-    { Icon: MapPin, label: t.contact.info.address_label, val: t.contact.info.address_val },
-    { Icon: Clock, label: t.contact.info.hours_label, val: t.contact.info.hours_val },
-  ];
-
   return (
-    <section id="contact" style={{ padding: '6rem 0', background: 'var(--c-surface)' }}>
-      <div className="container">
-        <div className="contact-grid">
-          {/* Left: Info */}
-          <div ref={leftRef} className="reveal-left">
-            <div className="section-badge">{t.contact.badge}</div>
-            <h2 className="section-title">{t.contact.title}</h2>
-            <p className="section-subtitle">{t.contact.subtitle}</p>
-
-            <div className="contact-info-list">
-              {infoRows.map(({ Icon, label, val }) => (
-                <div className="contact-info-row" key={label}>
-                  <div className="contact-info-icon">
-                    <Icon size={18} />
-                  </div>
-                  <div>
-                    <div className="contact-info-label">{label}</div>
-                    <div className="contact-info-val">{val}</div>
-                  </div>
+    <section id="contact" className="section section--white" aria-labelledby="contact-title">
+      <div className="container contact">
+        <div>
+          <SectionHeader
+            id="contact-title"
+            eyebrow={t.contact.eyebrow}
+            title={t.contact.title}
+            subtitle={t.contact.subtitle}
+          />
+          <ul ref={channelsRef} className="channels">
+            {channels.map(({ Icon, label, values }) => (
+              <li key={label} className="channel">
+                <span className="channel__icon" aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+                <div>
+                  <p className="t-small muted">{label}</p>
+                  {values.map(({ text, href }) =>
+                    href ? (
+                      <a key={text} className="channel__value" href={href} dir="ltr">
+                        {text}
+                      </a>
+                    ) : (
+                      <p key={text} className="channel__value">
+                        {text}
+                      </p>
+                    ),
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          {/* Right: Form */}
-          <div ref={rightRef} className="reveal-right">
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label">{t.contact.form.name}</label>
+        <div ref={formRef}>
+          {canSendMail ? (
+            <form className="form" onSubmit={onSubmit}>
+              <div className="field">
+                <label htmlFor="contact-name">{t.contact.form.name}</label>
+                <input id="contact-name" name="name" autoComplete="name" required value={form.name} onChange={onChange} />
+              </div>
+              <div className="form__row">
+                <div className="field">
+                  <label htmlFor="contact-email">{t.contact.form.email}</label>
                   <input
-                    className="form-input"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder={t.contact.form.name}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">{t.contact.form.email}</label>
-                  <input
-                    className="form-input"
-                    type="email"
+                    id="contact-email"
                     name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder={t.contact.form.email}
+                    type="email"
+                    autoComplete="email"
                     required
+                    dir="ltr"
+                    value={form.email}
+                    onChange={onChange}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-phone">{t.contact.form.phone}</label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    dir="ltr"
+                    value={form.phone}
+                    onChange={onChange}
                   />
                 </div>
               </div>
-
-              <div className="form-group">
-                <label className="form-label">{t.contact.form.phone}</label>
-                <input
-                  className="form-input"
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder={t.contact.form.phone}
-                />
+              <div className="field">
+                <label htmlFor="contact-message">{t.contact.form.message}</label>
+                <textarea id="contact-message" name="message" rows={6} required value={form.message} onChange={onChange} />
               </div>
-
-              <div className="form-group">
-                <label className="form-label">{t.contact.form.message}</label>
-                <textarea
-                  className="form-input"
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder={t.contact.form.message}
-                  required
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="btn-primary"
-                disabled={status !== 'idle'}
-                style={{ width: '100%', justifyContent: 'center', opacity: status === 'sending' ? 0.75 : 1 }}
-              >
-                {status === 'sent'
-                  ? t.contact.form.sent
-                  : status === 'sending'
-                  ? t.contact.form.sending
-                  : t.contact.form.submit}
+              <button type="submit" className="btn btn--primary">
+                {t.contact.form.submit}
               </button>
+              <p className="t-small muted" role="status">
+                {opened ? (
+                  <>
+                    {t.contact.form.opened}{' '}
+                    <a href={`mailto:${company.email}`} dir="ltr">
+                      {company.email}
+                    </a>
+                  </>
+                ) : (
+                  t.contact.form.hint
+                )}
+              </p>
             </form>
-          </div>
+          ) : (
+            <p className="contact__pending">{t.contact.pending}</p>
+          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,180 @@
+/* Scène des services. Quand l'écran le permet (classe is-pinned posée par useScrollCarousel), elle reste épinglée
+   sous l'en-tête pendant que le défilement fait passer les fiches. */
+.services-stage {
+  padding-block: var(--section-y);
+}
+
+.services-stage.is-pinned {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  padding-block: var(--space-3);
+}
+
+.services-stage.is-pinned .section-head {
+  margin-block-end: var(--space-3);
+}
+
+/* La barre de parcours est fixée en bas de l'écran : les commandes du carousel restent au-dessus. */
+html.has-journey-dock .services-stage.is-pinned {
+  padding-block-end: calc(var(--space-5) + var(--space-2));
+}
+
+/* Écrans bas : la scène se resserre pour tenir entre l'en-tête et la barre. */
+@media (max-height: 760px) {
+  .services-stage.is-pinned .section-head {
+    gap: var(--space-1);
+    margin-block-end: var(--space-2);
+  }
+
+  .services-stage.is-pinned .section-head p,
+  .services-stage.is-pinned .carousel__counter {
+    display: none;
+  }
+
+  .services-stage.is-pinned .service {
+    gap: var(--space-1);
+    min-height: 0;
+    padding: var(--space-3);
+  }
+
+  .services-stage.is-pinned .carousel__controls {
+    margin-block-start: var(--space-1);
+  }
+}
+
+/* --dir inverse le sens du défilement horizontal en arabe. */
+.carousel {
+  --dir: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+html[dir="rtl"] .carousel {
+  --dir: -1;
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  /* Le défilement vertical reste à la page, le glissement horizontal au carousel. */
+  touch-action: pan-y;
+}
+
+/* Toutes les fiches occupent la même case : la plus haute donne la hauteur, et chacune est décalée de sa propre largeur. */
+.carousel__track {
+  display: grid;
+  justify-items: center;
+}
+
+/* --d : écart à la fiche centrale (en fiches) ; --a : sa valeur absolue, plafonnée à 1. */
+.carousel__slide {
+  grid-area: 1 / 1;
+  display: grid;
+  width: min(76%, 420px);
+  transform: translateX(calc(var(--d, 0) * var(--dir) * 100%)) scale(calc(1 - var(--a, 0) * 0.14));
+  opacity: calc(1 - var(--a, 0) * 0.6);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+/* Pendant le défilement lié, la position est déjà continue : une transition CSS la mettrait en retard. */
+.is-pinned .carousel__slide {
+  transition: none;
+}
+
+.service {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-height: 264px;
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--line-on-navy);
+  border-radius: var(--radius-md);
+  background: var(--navy);
+  color: var(--desert-sand);
+}
+
+.carousel__slide.is-active .service {
+  border-color: var(--desert-sand);
+}
+
+.service__title {
+  font-size: 22px;
+  color: var(--warm-ivory);
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-on-navy);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--warm-ivory);
+}
+
+.carousel__btn:hover:not(:disabled) {
+  border-color: var(--desert-sand);
+}
+
+.carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Les chevrons pointent dans le sens de lecture. */
+html[dir="rtl"] .carousel__btn svg {
+  transform: scaleX(-1);
+}
+
+.carousel__dots {
+  display: flex;
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.carousel__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line-on-navy);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel__dot[aria-current="true"]::before {
+  width: 20px;
+  background: var(--desert-sand);
+}
+
+.carousel__counter {
+  text-align: center;
+  color: var(--on-navy-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__slide,
+  .carousel__dot::before {
+    transition: none;
+  }
+}

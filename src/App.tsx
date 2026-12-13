@@ -1,36 +1,43 @@
-import { I18nProvider } from './i18n';
+import { I18nProvider, useI18n } from './i18n';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import About from './components/About';
+import Partners from './components/Partners';
+import Products from './components/Products';
 import Services from './components/Services';
-import Technologies from './components/Technologies';
-import Portfolio from './components/Portfolio';
-import WhyUs from './components/WhyUs';
-import Testimonials from './components/Testimonials';
 import Process from './components/Process';
+import Technologies from './components/Technologies';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import DotParticleCanvas from './components/DotParticleCanvas';
+import JourneyDock from './components/journey/JourneyDock';
+import JourneyEnd from './components/journey/JourneyEnd';
+import { useScrollRefresh } from './hooks/useScrollRefresh';
 
-function AppContent() {
+function Page() {
+  const { t, locale } = useI18n();
+  useScrollRefresh(locale);
+
   return (
     <>
-      <DotParticleCanvas excludeId="hero" particleColor="255, 130, 92" />
+      <a className="skip-link" href="#main">
+        {t.a11y.skip}
+      </a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
+        <About />
         <Services />
-        <Technologies />
-        <Portfolio />
-        <WhyUs />
-        <Testimonials />
+        <Products />
+        <Partners />
         <Process />
+        <Technologies />
         <FAQ />
+        <JourneyEnd />
         <Contact />
       </main>
       <Footer />
-      <ScrollToTop />
+      <JourneyDock />
     </>
   );
 }
@@ -38,7 +45,7 @@ function AppContent() {
 export default function App() {
   return (
     <I18nProvider>
-      <AppContent />
+      <Page />
     </I18nProvider>
   );
 }

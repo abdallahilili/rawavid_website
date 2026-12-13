@@ -1,0 +1,46 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<style>
+html,body{margin:0;background:var(--paper,#FBF9F4)}
+.wrap{position:relative;width:960px;height:288px;overflow:hidden;font-family:"Cairo",system-ui,sans-serif}
+svg{position:absolute;left:0;top:0}
+.navy{fill:var(--navy,#172D49)}
+.sand{fill:var(--desert-sand,#C5A875)}
+.blue{fill:var(--technical-blue,#315B78)}
+.ivory{fill:var(--warm-ivory,#F1EBDD)}
+.stream{fill:none;stroke:var(--desert-sand,#C5A875);stroke-width:8}
+.text{position:absolute;left:40px;bottom:40px;width:400px;direction:rtl;text-align:left}
+.name{margin:0;font-size:120px;line-height:.95;font-weight:700;color:var(--navy,#172D49)}
+.tag{margin:16px 0 0;font-size:14px;color:var(--ink-muted,#4A5560)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: navy 320×288 slab, desert-sand 160×176, technical-blue 160×112, warm-ivory 64×64 (multiples of space-1 = 8px)
+     arrangement: one tall navy slab bleeding top and bottom, two satellites stacked on the right edge
+     pattern: literal motif — streams converging; the name means tributaries meeting, so 4 sand arcs flow into the corner where sand meets blue
+     steps & radii: arc pitch 40px (space-4), stroke 8px (space-1), ivory square at radius-sm 8px -->
+<rect class="navy" x="480" y="0" width="320" height="288"></rect>
+<rect class="sand" x="800" y="0" width="160" height="176"></rect>
+<rect class="blue" x="800" y="176" width="160" height="112"></rect>
+<clipPath id="c"><rect x="480" y="0" width="320" height="288"></rect></clipPath>
+<g clip-path="url(#c)">
+<circle class="stream" cx="800" cy="176" r="64"></circle>
+<circle class="stream" cx="800" cy="176" r="104"></circle>
+<circle class="stream" cx="800" cy="176" r="144"></circle>
+<circle class="stream" cx="800" cy="176" r="184"></circle>
+</g>
+<rect class="ivory" x="864" y="208" width="64" height="64" rx="8"></rect>
+</svg>
+<div class="text">
+<p class="name">روافد</p>
+<p class="tag">للخدمات الرقمية — روافد تلتقي في حلّ واحد</p>
+</div>
+</div>
+</body>
+</html>

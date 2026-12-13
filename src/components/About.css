@@ -1,0 +1,49 @@
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.about__stat {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--space-2);
+  background: var(--warm-ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.about__value {
+  /* Le chiffre reste gauche-droite (dir="ltr") mais se place du côté du libellé : à droite en arabe. */
+  justify-self: start;
+  margin-block-end: var(--space-1);
+  color: var(--navy);
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.about__label {
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 640px) {
+  .about__stat {
+    padding: var(--space-3);
+  }
+
+  .about__label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .about__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}

@@ -1,0 +1,161 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block-end: var(--space-4);
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--navy);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--warm-ivory);
+}
+
+.products-wrap {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-3);
+}
+
+.products--featured {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+}
+
+.products > li {
+  display: flex;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease;
+}
+
+.product:hover {
+  border-color: var(--navy);
+}
+
+.product__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.product__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  background: var(--warm-ivory);
+  border-radius: var(--radius-sm);
+  color: var(--navy);
+}
+
+.product__sector {
+  color: var(--technical-blue);
+  font-weight: 600;
+}
+
+.product__name {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.product__modules {
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--line);
+}
+
+.product__modules-label {
+  margin-block-end: var(--space-1);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.product__modules ul {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.product__modules li {
+  position: relative;
+  padding-inline-start: var(--space-3);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.product__modules li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--desert-sand);
+}
+
+/* Sixième carte : elle déplie la liste. Navy, pour se distinguer des produits sans ressembler à l'un d'eux. */
+.product--more {
+  justify-content: center;
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--warm-ivory);
+  font: inherit;
+  text-align: start;
+}
+
+.product--more .product__icon {
+  background: var(--line-on-navy);
+  color: var(--desert-sand);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.product--more:hover .product__icon {
+  background: var(--desert-sand);
+  color: var(--navy);
+}
+
+.product--more:focus-visible {
+  outline-color: var(--desert-sand);
+  outline-offset: 3px;
+}
+
+.products-collapse {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-4);
+}
+
+.products-collapse .btn--secondary:hover {
+  background: var(--white);
+}
