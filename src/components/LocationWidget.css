@@ -44,7 +44,8 @@
   color: var(--warm-ivory);
 }
 
-/* Le pictogramme « lien externe » pointe vers le haut à droite : en arabe, on le retourne. */
-html[dir="rtl"] .location__link svg {
+/* Le pictogramme « lien externe » pointe vers le haut à droite : placé à gauche du texte (pied de page en
+   disposition fixe de droite à gauche), on le retourne. */
+.footer .location__link svg {
   transform: scaleX(-1);
 }

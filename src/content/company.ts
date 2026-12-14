@@ -11,7 +11,7 @@ import type { Locale } from '../i18n/locales';
  * Format : numéros internationaux avec l'indicatif du pays (affichés tels quels, les liens ne gardent que les chiffres).
  */
 export const company: {
-  legalName: string;
+  legalName: Record<Locale, string>;
   address: Record<Locale, string>;
   /** Point affiché par le widget de localisation du pied de page : coordonnées « latitude,longitude » ou requête de recherche Google Maps. */
   mapQuery: string;
@@ -19,8 +19,12 @@ export const company: {
   phones: readonly string[];
   whatsapp: string;
 } = {
-  // Nom légal tel que le guide l'impose (sceau, pied de page, documents officiels).
-  legalName: 'شركة روافد للخدمات العامة — ش.ذ.م.م',
+  // Nom demandé par le client le 2026-12-14 (« الرقمية ») ; le guide et l'en-tête PDF écrivent encore « العامة ».
+  legalName: {
+    ar: 'شركة روافد للخدمات الرقمية — ش.ذ.م.م',
+    fr: 'Société Rawafid pour les services numériques — SARL',
+    en: 'Rawafid Digital Services Company — LLC',
+  },
   // L'en-tête ne donne l'adresse qu'en caractères latins ; « ILO-G » est reproduit tel quel dans les trois langues.
   address: {
     ar: 'نواكشوط - تفرغ زينة ILO-G',

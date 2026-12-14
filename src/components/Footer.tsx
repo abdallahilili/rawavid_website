@@ -1,22 +1,28 @@
+import { useEffect, useRef } from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { company } from '../content/company';
+import { watchDockZone } from '../lib/dockZone';
 import Logo from './ui/Logo';
 import LocationWidget from './LocationWidget';
 import './Footer.css';
 
 export default function Footer() {
   const { t, locale } = useI18n();
+  const ref = useRef<HTMLElement>(null);
+
+  // Pied de page en bas de l'écran : le message automatique de la barre de parcours le recouvrirait (voir Footer.css).
+  useEffect(() => (ref.current ? watchDockZone(ref.current, 'is-footer-docked', 100) : undefined), []);
 
   return (
-    <footer className="footer section--navy on-navy">
+    <footer ref={ref} className="footer section--navy on-navy">
       <div className="container footer__grid">
         <div className="footer__brand">
           <Logo tone="reversed" />
           <p className="footer__tagline">{t.hero.title}</p>
         </div>
 
-        <div>
+        <div className="footer__info">
           <h2 className="t-small footer__heading">{t.footer.contactTitle}</h2>
           <ul className="footer__links footer__contact">
             <li>
@@ -40,12 +46,15 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="footer__map">
           <LocationWidget />
         </div>
       </div>
 
       <div className="container footer__legal t-small">
-        <span>{company.legalName}</span>
+        <span>{company.legalName[locale]}</span>
         <span>
           © {new Date().getFullYear()} · {t.footer.rights}
         </span>

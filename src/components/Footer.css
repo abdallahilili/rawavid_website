@@ -2,9 +2,30 @@
   padding-block: var(--space-5) var(--space-3);
 }
 
+/* Même disposition dans les trois langues, comme l'en-tête : rien ne change de place quand on change de langue.
+   Chaque texte garde son propre sens de lecture (plaintext) tout en restant aligné à droite. */
+.footer__grid,
+.footer__legal {
+  direction: rtl;
+}
+
+.footer__tagline,
+.footer__heading,
+.footer__contact span,
+.footer__legal span,
+.footer .location__link {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
 .footer__grid {
   display: grid;
   gap: var(--space-4);
+  align-items: start;
+}
+
+.footer .location {
+  margin-block-start: 0;
 }
 
 .footer__brand {
@@ -54,6 +75,10 @@
 }
 
 .footer__legal {
+  /* Le filet de séparation s'arrête aux mêmes bords que les colonnes. */
+  width: calc(100% - 2 * var(--page-margin));
+  max-width: var(--container-max);
+  padding-inline: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -64,9 +89,30 @@
   color: var(--on-navy-muted);
 }
 
+/* Tablette : la marque sur toute la largeur, puis les coordonnées et la carte côte à côte. */
+@media (min-width: 640px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Trois colonnes : marque, coordonnées, carte. */
 @media (min-width: 960px) {
   .footer__grid {
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr);
     gap: var(--space-5);
   }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+}
+
+/* La barre de parcours reste, sans son message automatique ; un clic sur l'image l'ouvre toujours. */
+html.is-footer-docked .journey-dock:not([data-open]) .journey-dock__text {
+  display: none;
 }
