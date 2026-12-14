@@ -12,7 +12,10 @@
   border-bottom-color: var(--desert-sand);
 }
 
+/* Même disposition dans les trois langues (logo à droite, boutons à gauche) : rien ne change de place quand on
+   change de langue. */
 .site-header__bar {
+  direction: rtl;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,6 +31,11 @@
 
 .site-nav {
   display: none;
+}
+
+/* Les liens gardent le sens de lecture de la langue choisie. */
+html[dir="ltr"] .site-nav {
+  direction: ltr;
 }
 
 .site-nav__list {
@@ -103,8 +111,10 @@
     display: block;
   }
 
+  /* Largeur fixe quel que soit le libellé : le bouton de langue, à côté, ne bouge pas. */
   .site-header__cta {
     display: inline-flex;
+    min-width: 184px;
   }
 
   .menu-toggle,
@@ -113,44 +123,7 @@
   }
 }
 
-/* Sélecteur de langue */
-.lang-switch {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--white);
-}
-
-.lang-switch__btn {
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0 var(--space-1);
-  background: transparent;
-  border: 0;
-  color: var(--navy);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.lang-switch__btn:hover {
-  background: var(--warm-ivory);
-}
-
-.lang-switch__btn[aria-pressed="true"] {
-  background: var(--navy);
-  color: var(--warm-ivory);
-}
-
-/* En-tête mobile : un seul bouton de langue, pareil au bouton du menu. */
-@media (max-width: 1023px) {
-  /* Même disposition dans les trois langues (logo à droite, langue et menu à gauche) : le bouton de langue ne bouge
-     jamais quand on en change. */
-  .site-header__bar {
-    direction: rtl;
-  }
-}
-
+/* Bouton de langue, pareil au bouton du menu. */
 .lang-cycle {
   display: inline-flex;
   flex: none;
