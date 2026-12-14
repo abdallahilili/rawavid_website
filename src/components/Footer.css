@@ -1,111 +1,294 @@
+/* Même disposition dans les trois langues, comme l'en-tête : rien ne change de place quand on change de langue.
+   Chaque texte garde son propre sens de lecture (plaintext) tout en restant aligné à droite. */
 .footer {
+  direction: rtl;
   padding-block: var(--space-5) var(--space-3);
 }
 
-/* Même disposition dans les trois langues, comme l'en-tête : rien ne change de place quand on change de langue.
-   Chaque texte garde son propre sens de lecture (plaintext) tout en restant aligné à droite. */
-.footer__grid {
-  direction: rtl;
-}
-
-.footer__tagline,
+.footer__cta-title,
+.footer__cta-text,
+.footer__about,
 .footer__heading,
-.footer__contact span,
-.footer .location__link {
+.footer__list a,
+.footer__text,
+.footer__map span,
+.footer__ids li,
+.footer__top span {
   unicode-bidi: plaintext;
   text-align: right;
 }
 
-.footer__grid {
-  display: grid;
-  gap: var(--space-4);
-  align-items: start;
+/* Anneaux de l'en-tête de feuille, très pâles, dans le coin en bas à gauche. */
+.footer__decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.footer .location {
-  margin-block-start: 0;
+.footer__decor .rings {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(720px, 100%);
+  opacity: 0.14;
+  transform: none;
+}
+
+.footer__decor .rings__line,
+.footer__decor .rings__ripple {
+  stroke: var(--warm-ivory);
+}
+
+.footer__decor .rings__dot {
+  fill: var(--warm-ivory);
+}
+
+.footer__inner {
+  position: relative;
+}
+
+/* ---------- Bandeau d'appel à l'action ---------- */
+
+.footer__cta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--line-on-navy);
+  border-radius: calc(var(--radius-md) + 8px);
+  background: color-mix(in srgb, var(--technical-blue) 40%, var(--navy));
+}
+
+.footer__cta::after {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
+  border: 24px solid color-mix(in srgb, var(--warm-ivory) 5%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.footer__cta-title {
+  color: var(--white);
+}
+
+.footer__cta-text {
+  color: var(--on-navy-muted);
+}
+
+.footer__cta-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footer__wa {
+  border: 1px solid color-mix(in srgb, var(--warm-ivory) 35%, transparent);
+  color: var(--warm-ivory);
+}
+
+.footer__wa:hover {
+  border-color: var(--desert-sand);
+  color: var(--desert-sand);
+}
+
+/* ---------- Colonnes ---------- */
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-3);
+  align-items: start;
+  margin-block-start: var(--space-5);
+}
+
+.footer__brand,
+.footer__info {
+  grid-column: 1 / -1;
 }
 
 .footer__brand {
   display: grid;
   gap: var(--space-3);
   justify-items: start;
-  /* Sans cela, quand une autre colonne est plus haute, la grille étire les lignes et le logo avec. */
-  align-content: start;
 }
 
-.footer__tagline {
-  max-width: 32ch;
+.footer__about {
+  max-width: 40ch;
   color: var(--on-navy-muted);
+  font-size: 15px;
 }
 
-.footer__heading {
-  margin-block-end: var(--space-2);
+.footer__social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-on-navy);
+  border-radius: var(--radius-sm);
+  color: var(--warm-ivory);
+  font-weight: 700;
+}
+
+.footer__social a:hover {
+  border-color: var(--desert-sand);
   color: var(--desert-sand);
-  font-weight: 600;
 }
 
-.footer__links {
+/* Titre de colonne : un filet sable le précède. */
+.footer__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-end: var(--space-2);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.footer__heading::before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background: var(--desert-sand);
+}
+
+.footer__list {
   display: grid;
   gap: var(--space-1);
+}
+
+.footer__list a {
+  display: block;
+  padding-block: 4px;
+  color: var(--on-navy-muted);
+  font-size: 15px;
+}
+
+.footer__contact {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--on-navy-muted);
+  font-size: 15px;
+}
+
+.footer__contact li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__contact li > a {
+  overflow-wrap: anywhere;
   color: var(--on-navy-muted);
 }
 
-.footer__links a {
+.footer__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warm-ivory) 8%, transparent);
+  color: var(--desert-sand);
+}
+
+.footer__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: var(--desert-sand);
+  font-weight: 700;
+}
+
+.footer a.footer__map:hover,
+.footer__list a:hover,
+.footer__contact li > a:hover {
   color: var(--warm-ivory);
 }
 
-/* Coordonnées : pictogramme sable (décoratif) devant chaque ligne, texte aligné sur la première ligne. */
-.footer__contact li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-1);
-}
-
-.footer__contact svg {
-  flex: none;
-  margin-block-start: 5px;
-  color: var(--desert-sand);
-}
-
-.footer__links a:hover {
-  color: var(--desert-sand);
-}
+/* ---------- Barre légale ---------- */
 
 .footer__legal {
-  /* Le filet de séparation s'arrête aux mêmes bords que les colonnes. */
-  width: calc(100% - 2 * var(--page-margin));
-  max-width: var(--container-max);
-  padding-inline: 0;
-  /* Deux lignes au centre : la place ne change pas avec la langue, le sens de lecture suit la page. */
-  display: grid;
-  justify-items: center;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
   margin-block-start: var(--space-4);
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--line-on-navy);
   color: var(--on-navy-muted);
 }
 
-/* Tablette : la marque sur toute la largeur, puis les coordonnées et la carte côte à côte. */
-@media (min-width: 640px) {
-  .footer__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .footer__brand {
-    grid-column: 1 / -1;
-  }
+.footer__ids {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
 }
 
-/* Trois colonnes : marque, coordonnées, carte. */
+.footer__ids li + li::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 12px;
+  vertical-align: middle;
+  background: var(--desert-sand);
+}
+
+.footer__ids strong {
+  color: var(--warm-ivory);
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--line-on-navy);
+  border-radius: var(--radius-sm);
+  color: var(--warm-ivory);
+}
+
+.footer__top:hover {
+  border-color: var(--desert-sand);
+  color: var(--desert-sand);
+}
+
+/* Quatre colonnes : marque, société, services, contact. */
 @media (min-width: 960px) {
-  .footer__grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: var(--space-5);
+  .footer__cta {
+    padding-inline: var(--space-4);
   }
 
-  .footer__brand {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-4);
+  }
+
+  .footer__brand,
+  .footer__info {
     grid-column: auto;
   }
 }

@@ -13,11 +13,15 @@ import type { Locale } from '../i18n/locales';
 export const company: {
   legalName: Record<Locale, string>;
   address: Record<Locale, string>;
-  /** Point affiché par le widget de localisation du pied de page : coordonnées « latitude,longitude » ou requête de recherche Google Maps. */
+  /** Lieu ouvert par le lien « Google Maps » du pied de page : coordonnées « latitude,longitude » ou requête de recherche. */
   mapQuery: string;
   email: string;
   phones: readonly string[];
   whatsapp: string;
+  /** Numéro d'identification fiscale, affiché en bas de page. */
+  nif: string;
+  /** Pages sociales : une adresse vide n'affiche pas son icône. */
+  social: { linkedin: string; facebook: string; x: string };
 } = {
   // Nom demandé par le client le 2026-12-14 (« الرقمية ») ; le guide et l'en-tête PDF écrivent encore « العامة ».
   legalName: {
@@ -36,4 +40,7 @@ export const company: {
   email: 'contact@rawafid-mr.com',
   phones: ['+222 22 59 24 24'],
   whatsapp: '+222 22 59 24 24',
+  // Repris de l'en-tête officiel ; affiché à la demande du client (maquette du pied de page, 2026-12-14).
+  nif: '01564798',
+  social: { linkedin: '', facebook: '', x: '' },
 };
