@@ -125,7 +125,7 @@ html[dir="ltr"] .site-nav {
 }
 
 /* Petits écrans de bureau : la barre se resserre pour tenir sur une ligne (le français est le plus long). */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1359px) {
   .site-header__bar,
   .site-header__actions {
     gap: 12px;
@@ -146,9 +146,23 @@ html[dir="ltr"] .site-nav {
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1099px) {
+/* Entre 1024 et 1199 px, la police est trop large pour les tailles ci-dessus : tout se resserre encore. La largeur
+   du bouton reste fixe. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-header__bar,
+  .site-header__actions {
+    gap: 8px;
+  }
+
   .site-nav__link {
     padding-inline: 4px;
+    font-size: 12.5px;
+  }
+
+  .site-header__cta {
+    min-width: 144px;
+    padding-inline: var(--space-1);
+    font-size: 14px;
   }
 }
 

@@ -18,8 +18,8 @@ test('chaque langue a son HTML complet, sa langue et son adresse canonique', () 
     assert.match(html, new RegExp(`<html lang="${lang}" dir="${dir}">`));
     assert.deepEqual(all(html, /<link rel="canonical" href="([^"]+)"/g), [url]);
     assert.equal(all(html, /<h1[ >]/g).length, 1, `${url} : un seul h1`);
-    // Les 13 produits et les réponses de la FAQ sont dans le HTML, même repliés.
-    assert.equal(all(html, /<h3 class="[^"]*product__name">/g).length, 13, `${url} : 13 produits`);
+    // Les 9 produits affichés et les réponses de la FAQ sont dans le HTML, même repliés.
+    assert.equal(all(html, /<h3 class="[^"]*product__name">/g).length, 9, `${url} : 9 produits`);
     assert.equal(all(html, /class="(faq__a)/g).length, 7, `${url} : réponses de la FAQ`);
   }
 });

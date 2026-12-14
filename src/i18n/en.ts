@@ -65,14 +65,13 @@ const en: Dictionary = {
   products: {
     eyebrow: 'Products',
     title: 'Systems and applications we build',
-    subtitle: 'Solutions for several sectors: education, transport, health, commerce and services.',
+    subtitle: 'Solutions for several sectors: education, transport, commerce and services.',
     filterLabel: 'Filter by sector',
     all: 'All',
     modulesLabel: 'Includes',
     showAll: 'View all products',
     showMore: 'Show more',
     details: 'Details',
-    example: 'See an example',
     showLess: 'Show less',
     sectors: {
       education: 'Education',

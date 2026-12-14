@@ -31,7 +31,8 @@
   --radius-md: 16px;
 
   /* Typographie */
-  --font-sans: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-sans: "Alexandria", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-logo: "Cairo", "Noto Sans Arabic", system-ui, sans-serif; /* Le logo garde la police du guide. */
 
   /* Mise en page */
   --container-max: 1200px;

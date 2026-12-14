@@ -1,21 +1,3 @@
-import type { Locale } from '../i18n/locales';
-import {
-  Bot,
-  Boxes,
-  Cable,
-  Car,
-  Compass,
-  GraduationCap,
-  HeartPulse,
-  KeyRound,
-  MessageSquareWarning,
-  Printer,
-  School,
-  Store,
-  Truck,
-  type LucideIcon,
-} from 'lucide-react';
-
 export type SectorId = 'education' | 'telecom' | 'transport' | 'commerce' | 'health' | 'services';
 
 export type ProductId =
@@ -36,35 +18,35 @@ export type ProductId =
 export interface Product {
   id: ProductId;
   sector: SectorId;
-  Icon: LucideIcon;
-  /** Page publique qui montre le produit en service, dans chaque langue. */
-  example?: Record<Locale, string>;
+  /** Capture de l'application, dans public/products/ (les noms de personnes y sont masqués). */
+  image?: { src: string; width: number; height: number };
 }
 
 /** Ordre d'affichage. Les textes vivent dans les dictionnaires (`t.products.items[id]`). */
-export const products: readonly Product[] = [
-  { id: 'mpgSi', sector: 'education', Icon: GraduationCap },
+const catalogue: readonly Product[] = [
+  { id: 'mpgSi', sector: 'education', image: { src: '/products/mpgSi.webp', width: 840, height: 503 } },
   {
     id: 'assistant',
     sector: 'education',
-    Icon: Bot,
-    example: {
-      ar: 'https://eetfp-mpg.mr/ar/actualites/assistant-numerique-information-eetfp-mpg',
-      fr: 'https://eetfp-mpg.mr/fr/actualites/assistant-numerique-information-eetfp-mpg',
-      en: 'https://eetfp-mpg.mr/en/actualites/assistant-numerique-information-eetfp-mpg',
-    },
+    image: { src: '/products/assistant.webp', width: 840, height: 503 },
   },
-  { id: 'fttp', sector: 'telecom', Icon: Cable },
-  { id: 'kiraa', sector: 'commerce', Icon: KeyRound },
-  { id: 'waslak', sector: 'transport', Icon: Truck },
-  { id: 'privateSchools', sector: 'education', Icon: School },
-  { id: 'healthcare', sector: 'health', Icon: HeartPulse },
-  { id: 'shops', sector: 'commerce', Icon: Store },
-  { id: 'stock', sector: 'commerce', Icon: Boxes },
-  { id: 'stationery', sector: 'commerce', Icon: Printer },
-  { id: 'saaiqi', sector: 'transport', Icon: Car },
-  { id: 'masar', sector: 'services', Icon: Compass },
-  { id: 'reclamici', sector: 'services', Icon: MessageSquareWarning },
+  { id: 'fttp', sector: 'telecom', image: { src: '/products/fttp.webp', width: 840, height: 811 } },
+  { id: 'kiraa', sector: 'commerce', image: { src: '/products/kiraa.webp', width: 840, height: 811 } },
+  { id: 'waslak', sector: 'transport', image: { src: '/products/waslak.webp', width: 840, height: 813 } },
+  { id: 'privateSchools', sector: 'education', image: { src: '/products/privateSchools.webp', width: 840, height: 597 } },
+  { id: 'shops', sector: 'commerce', image: { src: '/products/shops.webp', width: 840, height: 813 } },
+  { id: 'saaiqi', sector: 'transport', image: { src: '/products/saaiqi.webp', width: 840, height: 813 } },
+  { id: 'reclamici', sector: 'services', image: { src: '/products/reclamici.webp', width: 840, height: 811 } },
+  { id: 'healthcare', sector: 'health' },
+  { id: 'stock', sector: 'commerce' },
+  { id: 'stationery', sector: 'commerce' },
+  { id: 'masar', sector: 'services' },
 ];
 
-export const sectors: readonly SectorId[] = ['education', 'telecom', 'transport', 'commerce', 'health', 'services'];
+/** Seuls les produits qui ont une capture sont affichés (demande du client) : ajouter `image` suffit pour les montrer. */
+export const products: readonly Product[] = catalogue.filter((p) => p.image);
+
+const allSectors: readonly SectorId[] = ['education', 'telecom', 'transport', 'commerce', 'health', 'services'];
+
+/** Sans les secteurs qui n'ont aucun produit affiché. */
+export const sectors: readonly SectorId[] = allSectors.filter((s) => products.some((p) => p.sector === s));

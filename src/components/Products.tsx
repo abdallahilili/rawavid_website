@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ChevronDown, ExternalLink, Plus } from 'lucide-react';
+import { ChevronDown, Plus } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -20,7 +20,7 @@ const MOBILE_COUNT = 4;
 const MOBILE = '(max-width: 767px)';
 
 export default function Products() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
   const [openId, setOpenId] = useState<ProductId | null>(null);
@@ -79,9 +79,11 @@ export default function Products() {
     strip.scrollBy({ left: box.left + box.width / 2 - (frame.left + frame.width / 2), behavior: 'smooth' });
   };
 
-  // Ouvrir une fiche en referme une autre : si celle du dessus raccourcit, la fiche ouverte reste sous les filtres.
+  // Ouvrir une fiche en referme une autre : si celle du dessus raccourcit, la fiche ouverte reste visible, sous les
+  // filtres collés (mobile) ou sous l'en-tête.
   const keepInView = (card: HTMLElement | null) => {
-    const hidden = card ? card.getBoundingClientRect().top - stuckBottom() : 0;
+    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80;
+    const hidden = card ? card.getBoundingClientRect().top - (mobile ? stuckBottom() : headerH) : 0;
     if (hidden < 0) window.scrollBy({ top: hidden, behavior: 'smooth' });
     ScrollTrigger.refresh();
   };
@@ -119,11 +121,11 @@ export default function Products() {
   }, [expanded, gridRef]);
 
   const renderCard = (product: Product) => {
-    const { id, sector, Icon } = product;
+    const { id, sector, image } = product;
     const item = t.products.items[id];
     // Cartes qui n'étaient pas visibles avant le dépliage : ce sont elles qui entrent en cascade.
     const revealed = expanded && ordered.indexOf(product) >= count;
-    const open = mobile && openId === id;
+    const open = openId === id;
     const panelId = `product-${id}-modules`;
     const modules = item.modules && (
       <div className="product__modules">
@@ -135,18 +137,22 @@ export default function Products() {
         </ul>
       </div>
     );
+    const picture = image && (
+      <img src={image.src} width={image.width} height={image.height} alt={item.name} loading="lazy" decoding="async" />
+    );
     return (
       <li key={id} hidden={isHidden(product)} data-extra={revealed ? '' : undefined}>
         <article className={open ? 'product is-open' : 'product'}>
+          {/* Grand écran : la capture en tête de fiche. */}
+          {!mobile && <div className="product__shot">{picture}</div>}
           <header className="product__head">
-            <span className="product__icon" aria-hidden="true">
-              <Icon size={24} />
-            </span>
+            {/* Mobile : la capture, en vignette, à côté du nom. */}
+            {mobile && <span className="product__thumb">{picture}</span>}
             <h3 className="t-h2 product__name">{item.name}</h3>
             <span className="product__sector t-small">{t.products.sectors[sector]}</span>
           </header>
           <p className="muted product__summary">{item.summary}</p>
-          {mobile && modules ? (
+          {modules && (
             <>
               <button
                 type="button"
@@ -162,20 +168,15 @@ export default function Products() {
                 id={panelId}
                 className="product__panel"
                 onTransitionEnd={(e) => {
-                  if (open && e.propertyName === 'grid-template-rows') keepInView(e.currentTarget.closest('article'));
+                  if (e.propertyName !== 'grid-template-rows') return;
+                  // La page a changé de hauteur : les animations des sections suivantes sont recalculées.
+                  if (open) keepInView(e.currentTarget.closest('article'));
+                  else ScrollTrigger.refresh();
                 }}
               >
                 <div>{modules}</div>
               </div>
             </>
-          ) : (
-            modules
-          )}
-          {product.example && (
-            <a className="product__example" href={product.example[locale]} target="_blank" rel="noopener noreferrer">
-              {t.products.example}
-              <ExternalLink size={16} aria-hidden="true" />
-            </a>
           )}
         </article>
       </li>

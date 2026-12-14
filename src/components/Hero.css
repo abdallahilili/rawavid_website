@@ -94,6 +94,21 @@ html[lang="en"] .hero__title {
   max-width: 18ch;
 }
 
+/* Deux colonnes étroites : les titres français et anglais, plus longs, laissent les boutons visibles. Placé après la règle
+   générale, qu’il remplace. */
+@media (min-width: 960px) and (max-width: 1279px) {
+  html[lang="fr"] .hero__title,
+  html[lang="en"] .hero__title {
+    font-size: clamp(34px, 3.5vw, 44px);
+  }
+
+  html[lang="fr"] .hero__lead,
+  html[lang="en"] .hero__lead {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
+
 .hero__lead {
   max-width: 56ch;
   font-size: 18px;

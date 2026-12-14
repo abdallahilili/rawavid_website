@@ -3,7 +3,7 @@ import { ScrollTrigger } from '../lib/motion';
 
 /**
  * Recalcule les positions des ScrollTrigger quand la mise en page change sans que la fenêtre soit
- * redimensionnée : police Cairo chargée après coup, ou changement de langue (textes de longueurs
+ * redimensionnée : police du site chargée après coup, ou changement de langue (textes de longueurs
  * différentes, sens de lecture inversé).
  */
 export function useScrollRefresh(locale: string) {
