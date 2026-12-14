@@ -1,25 +1,50 @@
-/* Frise du processus : des repères reliés par un filet (les cours d'eau du motif), une fiche par étape.
-   En colonne jusqu'à 1100 px, en ligne au-delà. Par défaut tout est affiché ; quand useStepLines suit le défilement
-   (classe is-tracking), chaque étape n'apparaît qu'une fois atteinte par le filet. */
-.steps {
-  --node: 56px;
-  --gap: var(--space-2);
-  display: grid;
-  gap: var(--gap);
-  max-width: 720px;
+/* Processus en serpentin : un seul tracé qui zigzague d'un bord à l'autre (les cours d'eau du motif), une pastille
+   sur chaque virage et la fiche dans le creux. La première pastille est au début de ligne (à droite en arabe).
+   Par défaut tout est allumé ; quand useSnakePath suit le défilement (is-tracking), les pastilles s'allument
+   au passage du tracé. */
+.snake {
+  --node: 36px;
+  position: relative;
+  max-width: 560px;
+  margin-inline: auto;
 }
 
+.snake__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.snake__svg path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.snake__rail {
+  stroke: var(--line);
+}
+
+.snake__fill {
+  stroke: var(--desert-sand);
+}
+
+/* La marge haute et basse de chaque étape est le couloir où passe le tracé entre deux virages. */
 .step {
   position: relative;
-  display: grid;
-  grid-template-columns: var(--node) minmax(0, 1fr);
-  align-items: start;
-  column-gap: var(--space-2);
+  display: flex;
+  align-items: center;
+  min-height: 104px;
+  padding-block: 10px;
 }
 
 .step__node {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(50% - var(--node) / 2);
   display: grid;
   place-items: center;
   width: var(--node);
@@ -28,7 +53,7 @@
   border-radius: 50%;
   background: var(--navy);
   color: var(--desert-sand);
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
   transition:
     background-color 0.25s ease,
@@ -37,41 +62,41 @@
     transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
-/* Segment entre ce repère et le suivant ; --fill (0 à 1) est posé par useStepLines. */
-.step__line {
-  position: absolute;
-  inset-inline-start: calc(var(--node) / 2 - 2px);
-  top: calc(var(--node) / 2);
-  width: 4px;
-  height: calc(100% + var(--gap));
-  background: var(--line);
+.step:nth-child(even) .step__node {
+  inset-inline: auto 0;
 }
 
-.step__fill {
-  display: block;
-  width: 100%;
-  height: calc(var(--fill, 1) * 100%);
-  background: var(--desert-sand);
-}
-
-/* Disposition des cartes des services, sur fond blanc avec un contour marine. */
+/* 44 px côté pastille (pastille + 8) : le virage a la place de tourner sans toucher la fiche. */
 .step__card {
   display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-1);
+  width: calc(100% - 68px); /* pas jusqu'au bord opposé : le zigzag reste lisible */
+  max-width: 420px;
+  margin-inline: 44px auto;
+  padding: 6px 10px;
   border: 1px solid var(--navy);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--white);
   color: var(--navy);
 }
 
-.step__card p {
-  color: var(--ink-muted);
+.step:nth-child(even) .step__card {
+  margin-inline: auto 44px;
 }
 
 .step__title {
-  font-size: 22px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.step__card p {
+  grid-column: 1 / -1;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 19px;
 }
 
 .steps.is-tracking .step:not(.is-reached) .step__node {
@@ -81,51 +106,32 @@
   transform: scale(0.8);
 }
 
-.steps.is-tracking .step__card {
-  transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+@media (prefers-reduced-motion: reduce) {
+  .step__node {
+    transition: none;
+  }
 }
 
-.steps.is-tracking .step:not(.is-reached) .step__card {
-  opacity: 0;
-  transform: translateY(40px);
+/* Tant que le serpentin passe en bas de l'écran, la barre de parcours reçoit un fond plein :
+   le tracé et les textes disparaissent dessous au lieu de se mêler à elle. */
+html.is-process-docked .journey-dock::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 64px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
-@media (min-width: 1100px) {
-  .steps {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    max-width: none;
-  }
+/* Le message qui s'ouvre tout seul monterait sur le serpentin ; un clic sur l'image l'ouvre toujours. */
+html.is-process-docked .journey-dock:not([data-open]) .journey-dock__text {
+  display: none;
+}
 
-  .step {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    justify-items: center;
-    row-gap: var(--space-3);
-  }
-
-  /* Du centre de ce repère au centre du suivant, dans le sens de lecture. */
-  .step__line {
-    inset-inline-start: 50%;
-    top: calc(var(--node) / 2 - 2px);
-    width: calc(100% + var(--gap));
-    height: 4px;
-  }
-
-  .step__fill {
-    width: calc(var(--fill, 1) * 100%);
-    height: 100%;
-  }
-
-  .step__card {
-    align-self: stretch;
-    justify-self: stretch;
-    padding: var(--space-3) var(--space-2);
-  }
-
-  /* Cinq colonnes étroites : titre un peu plus petit pour que les mots longs tiennent. */
-  .step__title {
-    font-size: 20px;
+@media (min-width: 640px) {
+  html.is-process-docked .journey-dock::before {
+    height: 76px;
   }
 }

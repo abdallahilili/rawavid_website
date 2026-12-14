@@ -49,12 +49,6 @@
   --edge: color-mix(in srgb, var(--white) 22%, transparent);
 }
 
-.iso--glass {
-  --top: color-mix(in srgb, var(--technical-blue) 24%, var(--white));
-  --left: color-mix(in srgb, var(--technical-blue) 42%, var(--white));
-  --right: color-mix(in srgb, var(--technical-blue) 58%, var(--white));
-}
-
 .iso-lines line {
   stroke: color-mix(in srgb, var(--navy) 38%, transparent);
   stroke-width: 1;
@@ -112,21 +106,48 @@
   fill: var(--desert-sand);
 }
 
-.jd-beam__curtain {
-  fill: var(--desert-sand);
-  opacity: 0.3;
+/* Manuscrit : la peau, son épaisseur, l'encre, l'encrier et le calame. */
+.jd-hide__edge {
+  fill: color-mix(in srgb, var(--desert-sand) 80%, var(--navy));
 }
 
-.bit-sand {
-  fill: var(--desert-sand);
+.jd-hide__skin {
+  fill: color-mix(in srgb, var(--desert-sand) 45%, var(--white));
+  stroke: var(--desert-sand);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
 }
 
-.bit-navy {
+.jd-ink {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jd-ink-dot,
+.jd-inkwell,
+.jd-pen__nib {
   fill: var(--navy);
 }
 
-.bit-blue {
-  fill: var(--technical-blue);
+.jd-inkwell__band {
+  fill: var(--desert-sand);
+}
+
+.jd-inkwell__mouth {
+  fill: color-mix(in srgb, var(--navy) 70%, black);
+  stroke: var(--desert-sand);
+  stroke-width: 1.5;
+}
+
+.jd-pen__reed {
+  fill: color-mix(in srgb, var(--desert-sand) 40%, var(--navy));
+}
+
+.jd-pen__light {
+  fill: color-mix(in srgb, var(--desert-sand) 85%, var(--white));
 }
 
 .jd-cloud__outline {
@@ -186,6 +207,11 @@ html.has-journey-dock .journey-dock {
 /* La ligne du dock remplace le filet du Hero (qui garde sa place). */
 html.has-journey-dock .hero__rule {
   visibility: hidden;
+}
+
+/* La ligne reste affichée jusqu'en bas de page : le pied de page lui laisse la place. */
+html.has-journey-dock .footer {
+  padding-block-end: 80px;
 }
 
 .journey-dock.is-arrived {
@@ -440,8 +466,12 @@ html.has-journey-dock .hero__rule {
   text-align: center;
 }
 
+/* Au-dessus de Contact : le nuage reste visible quand il redescend vers la ligne. */
 .journey-end__art {
+  position: relative;
+  z-index: 1;
   width: min(440px, 100%);
+  pointer-events: none;
 }
 
 .jd-scene {
@@ -506,12 +536,13 @@ html:not([lang="ar"]) .journey-end__message {
     animation: jd-print 2.4s ease-in-out infinite;
   }
 
-  .journey-dock__sprite.is-active .jd-beam {
-    animation: jd-beam 1.8s ease-in-out infinite alternate;
+  .journey-dock__sprite.is-active .jd-write {
+    stroke-dasharray: 1 2;
+    animation: jd-write 3.2s linear infinite;
   }
 
-  .journey-dock__sprite.is-active .jd-bit {
-    animation: jd-lift 1.8s ease-in-out infinite;
+  .journey-dock__sprite.is-active .jd-pen {
+    animation: jd-pen 3.2s linear infinite;
   }
 
   .journey-dock__sprite.is-active .jd-float,
@@ -554,12 +585,26 @@ html:not([lang="ar"]) .journey-end__message {
   }
 }
 
-@keyframes jd-beam {
-  from {
-    transform: translate(22px, -13px);
+/* Le trait avance pendant que le calame va de droite à gauche, puis il s'efface et recommence. */
+@keyframes jd-write {
+  0% {
+    stroke-dashoffset: 1;
   }
-  to {
-    transform: translate(-22px, 13px);
+  65%,
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes jd-pen {
+  65%,
+  90% {
+    transform: translateX(-38px);
   }
 }
 

@@ -3,13 +3,13 @@ import { iso, onTop, ORIGIN, poly, prism } from './iso';
 
 /**
  * Illustrations isométriques du parcours : les cinq petites images qui avancent sur la ligne (tablette de pierre,
- * papiers, imprimante, scanner, nuage) et la grande scène de l'arrivée. SVG plat : chaque volume a trois faces teintées à
+ * peau écrite à l'encre, papiers, imprimante, nuage) et la grande scène de l'arrivée. SVG plat : chaque volume a trois faces teintées à
  * partir des tokens du guide (Journey.css), ce qui donne le relief sans dégradé.
  *
  * Les classes `jd-*` et `je-*` portent les petites animations en boucle définies en CSS.
  */
 
-type Tone = 'paper' | 'navy' | 'sand' | 'glass' | 'folder';
+type Tone = 'paper' | 'navy' | 'sand' | 'folder';
 
 interface PrismProps {
   cx: number;
@@ -105,7 +105,53 @@ function Stone() {
   );
 }
 
-/* ---------- 2. L'administration papier : une pile de feuilles et de dossiers ---------- */
+/* ---------- 2. Le manuscrit : une peau, un calame et son encrier ---------- */
+
+/** Contour d'une peau tendue, avec ses quatre pointes. */
+const HIDE =
+  'M14 16C22 13 26 20 34 19C44 18 50 12 60 16C69 19 75 15 85 11C92 14 89 22 82 26C78 35 86 44 82 54C80 63 84 70 92 78C91 87 82 87 75 80C66 76 58 87 46 84C36 82 30 80 22 89C13 91 10 84 16 76C22 68 13 58 15 48C17 38 22 31 15 26C8 22 8 18 14 16Z';
+
+/** Traits d'encre imaginaires (aucune écriture réelle), tracés de droite à gauche. */
+const INK_LINES = [
+  'M70 33q-3 5-7 0t-7 0q-2 4-5 0h-7q-3-7-6 0t-7 0h-5',
+  'M71 46h-5q-2-6-5 0t-8 0h-4q-4 6-8 0t-6 0q-3-5-6 0h-3',
+];
+/** La dernière ligne s'écrit sous les yeux, au rythme du calame. */
+const INK_NEW = 'M68 60q-3 4-6 0h-6q-2-6-5 0t-7 0q-3 4-6 0h-8';
+const INK_DOTS: readonly [number, number][] = [
+  [60, 26],
+  [39, 39],
+  [55, 52],
+  [34, 53],
+];
+
+function Hide() {
+  return (
+    <svg className="jd-sprite" viewBox="0 0 106 106" focusable="false">
+      <path className="jd-hide__edge" d={HIDE} transform="translate(3 3.5)" />
+      <path className="jd-hide__skin" d={HIDE} />
+      {INK_LINES.map((d) => (
+        <path key={d} className="jd-ink" d={d} />
+      ))}
+      <path className="jd-ink jd-write" d={INK_NEW} pathLength={1} />
+      {INK_DOTS.map(([x, y]) => (
+        <circle key={`${x}-${y}`} className="jd-ink-dot" cx={x} cy={y} r={2} />
+      ))}
+      {/* Encrier. */}
+      <path className="jd-inkwell" d="M72 79h20l3 13q0 6-6 6H75q-6 0-6-6z" />
+      <rect className="jd-inkwell__band" x="70.5" y="86" width="23" height="4" />
+      <ellipse className="jd-inkwell__mouth" cx="82" cy="79" rx="10" ry="3.5" />
+      {/* Calame : un roseau taillé, la pointe trempée d'encre. */}
+      <g className="jd-pen">
+        <polygon className="jd-pen__reed" points="68,60 71,52 96,19 103,24 78,57" />
+        <polygon className="jd-pen__light" points="74,52 97,22 99.5,24 76.5,54" />
+        <polygon className="jd-pen__nib" points="68,60 71,52 76,56" />
+      </g>
+    </svg>
+  );
+}
+
+/* ---------- 3. L'administration papier : une pile de feuilles et de dossiers ---------- */
 
 /** [type, décalage x, décalage y, rotation] : du bas vers le haut de la pile. */
 const STACK: readonly ['sheet' | 'folder', number, number, number][] = [
@@ -136,7 +182,7 @@ function Papers() {
   );
 }
 
-/* ---------- 3. La modernisation : une imprimante ---------- */
+/* ---------- 4. La modernisation : une imprimante ---------- */
 
 function Printer() {
   const clip = useSvgId('jd-front');
@@ -166,48 +212,6 @@ function Printer() {
       <Prism cx={0} cy={-40} z={50} w={86} d={4} h={46} tone="paper" />
       <Prism cx={46} cy={30} z={50} w={38} d={22} h={6} tone="navy" />
       <circle className="jd-led" cx={ledX} cy={ledY} r={6} />
-    </svg>
-  );
-}
-
-/* ---------- 4. La transformation numérique : un scanner et les données qui en sortent ---------- */
-
-const BITS: readonly [number, number, number][] = [
-  [-46, -16, 58],
-  [-14, 8, 76],
-  [22, -22, 92],
-  [44, 12, 66],
-  [-30, 26, 90],
-  [8, 30, 60],
-];
-
-function Scanner() {
-  return (
-    <svg className="jd-sprite" viewBox="190 208 262 244" focusable="false">
-      <Prism cx={0} cy={0} w={170} d={118} h={20} tone="navy" />
-      <Prism cx={0} cy={-60} z={20} w={170} d={8} h={60} tone="navy" />
-      <Prism cx={0} cy={0} z={20} w={148} d={96} h={3} tone="glass" />
-      <Prism cx={0} cy={54} z={20} w={148} d={8} h={4} tone="sand" />
-      <g className="jd-beam">
-        <polygon className="jd-beam__curtain" points={poly([iso(-72, 0, 24), iso(72, 0, 24), iso(72, 0, 66), iso(-72, 0, 66)])} />
-        <Prism cx={0} cy={0} z={23} w={148} d={5} h={3} tone="sand" />
-      </g>
-      {BITS.map(([x, y, z], i) => {
-        const [bx, by] = iso(x, y, z);
-        return (
-          <g key={i} className="jd-bit" style={{ animationDelay: `${i * -0.3}s` }}>
-            <rect
-              x={bx - 10}
-              y={by - 10}
-              width="20"
-              height="20"
-              rx="3"
-              className={i % 3 === 0 ? 'bit-sand' : i % 3 === 1 ? 'bit-navy' : 'bit-blue'}
-              transform={`rotate(45 ${bx} ${by})`}
-            />
-          </g>
-        );
-      })}
     </svg>
   );
 }
@@ -273,7 +277,7 @@ function Cloud() {
   );
 }
 
-const SPRITES = [Stone, Papers, Printer, Scanner, Cloud];
+const SPRITES = [Stone, Hide, Papers, Printer, Cloud];
 
 /** Petite image d'une étape (0 à 4). */
 export default function StageSprite({ stage }: { stage: number }) {

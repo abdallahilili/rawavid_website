@@ -1,10 +1,12 @@
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Plus } from 'lucide-react';
+import { ChevronDown, Plus } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useCompactDock } from '../hooks/useCompactDock';
 import { gsap, motion, ScrollTrigger } from '../lib/motion';
-import { products, sectors, type Product, type SectorId } from '../content/products';
+import { products, sectors, type Product, type ProductId, type SectorId } from '../content/products';
 import SectionHeader from './ui/SectionHeader';
 import './Products.css';
 
@@ -12,12 +14,26 @@ type Filter = 'all' | SectorId;
 
 /** Nombre de produits visibles avant « Voir tous les produits » (la carte suivante est ce bouton). */
 const INITIAL_COUNT = 5;
+/** Sur mobile : nombre de produits avant le bouton « Voir plus ». */
+const MOBILE_COUNT = 4;
+/** Version compacte ; même seuil que dans Products.css. */
+const MOBILE = '(max-width: 767px)';
 
 export default function Products() {
   const { t } = useI18n();
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
-  const gridRef = useScrollReveal<HTMLDivElement>({ items: '.product', refreshKey: filter, stagger: 0.06 });
+  const [openId, setOpenId] = useState<ProductId | null>(null);
+  const mobile = useMediaQuery(MOBILE);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useCompactDock<HTMLElement>('is-products-docked');
+  const gridRef = useScrollReveal<HTMLDivElement>({
+    items: '.product',
+    refreshKey: filter,
+    stagger: mobile ? 0.04 : 0.06,
+    y: mobile ? 12 : 24,
+  });
+  const count = mobile ? MOBILE_COUNT : INITIAL_COUNT;
 
   const visible = filter === 'all' ? products : products.filter((p) => p.sector === filter);
   const filters: Filter[] = ['all', ...sectors];
@@ -29,15 +45,44 @@ export default function Products() {
 
   // Au-delà de INITIAL_COUNT + 1 produits, la liste se replie : INITIAL_COUNT cartes, puis la carte « Voir tout ».
   // Avec un seul produit de plus, replier ne ferait rien gagner : on affiche tout.
-  const collapsible = ordered.length > INITIAL_COUNT + 1;
+  // Sur mobile : MOBILE_COUNT cartes, puis un simple bouton sous la liste.
+  const collapsible = ordered.length > (mobile ? MOBILE_COUNT : INITIAL_COUNT + 1);
   const folded = collapsible && !expanded;
-  const shown = folded ? ordered.slice(0, INITIAL_COUNT) : ordered;
+  const shown = folded ? ordered.slice(0, count) : ordered;
   const featured = shown.filter(hasModules);
   const others = shown.filter((p) => !hasModules(p));
 
-  const selectFilter = (f: Filter) => {
-    setFilter(f);
-    setExpanded(false);
+  /** Ordonnée du bas de la ligne de filtres lorsqu'elle est collée sous l'en-tête. */
+  const stuckBottom = () => {
+    const chips = chipsRef.current;
+    return chips ? parseFloat(getComputedStyle(chips).top) + chips.offsetHeight : 0;
+  };
+
+  const selectFilter = (f: Filter, chip: HTMLElement) => {
+    // Lu avant le rendu : la page peut déjà bouger pendant que la liste change de hauteur.
+    const top = gridRef.current?.getBoundingClientRect().top;
+    const inList = top !== undefined && top < stuckBottom();
+    flushSync(() => {
+      setFilter(f);
+      setExpanded(false);
+      setOpenId(null);
+    });
+    const strip = chip.parentElement;
+    const grid = gridRef.current;
+    if (!mobile || !strip || !grid) return;
+    // Filtre choisi en cours de liste : on revient au début de la nouvelle liste, sous les filtres.
+    if (inList) window.scrollBy({ top: grid.getBoundingClientRect().top - stuckBottom(), behavior: 'instant' });
+    // La pastille choisie est ramenée au milieu de la ligne (les rectangles valent dans les deux sens de lecture).
+    const box = chip.getBoundingClientRect();
+    const frame = strip.getBoundingClientRect();
+    strip.scrollBy({ left: box.left + box.width / 2 - (frame.left + frame.width / 2), behavior: 'smooth' });
+  };
+
+  // Ouvrir une fiche en referme une autre : si celle du dessus raccourcit, la fiche ouverte reste sous les filtres.
+  const keepInView = (card: HTMLElement | null) => {
+    const hidden = card ? card.getBoundingClientRect().top - stuckBottom() : 0;
+    if (hidden < 0) window.scrollBy({ top: hidden, behavior: 'smooth' });
+    ScrollTrigger.refresh();
   };
 
   // La page raccourcit : on rend d'abord la liste repliée, puis on remonte en haut de la section d'un coup
@@ -52,7 +97,7 @@ export default function Products() {
   useLayoutEffect(() => {
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
-  }, [filter, expanded]);
+  }, [filter, expanded, mobile]);
 
   // Les cartes révélées par « Voir tous les produits » entrent en cascade (les premières sont déjà là).
   useLayoutEffect(() => {
@@ -76,27 +121,54 @@ export default function Products() {
     const { id, sector, Icon } = product;
     const item = t.products.items[id];
     // Cartes qui n'étaient pas visibles avant le dépliage : ce sont elles qui entrent en cascade.
-    const revealed = expanded && ordered.indexOf(product) >= INITIAL_COUNT;
+    const revealed = expanded && ordered.indexOf(product) >= count;
+    const open = mobile && openId === id;
+    const panelId = `product-${id}-modules`;
+    const modules = item.modules && (
+      <div className="product__modules">
+        <p className="product__modules-label t-small">{t.products.modulesLabel}</p>
+        <ul>
+          {item.modules.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+      </div>
+    );
     return (
       <li key={id} data-extra={revealed ? '' : undefined}>
-        <article className="product">
+        <article className={open ? 'product is-open' : 'product'}>
           <header className="product__head">
             <span className="product__icon" aria-hidden="true">
               <Icon size={24} />
             </span>
+            <h3 className="t-h2 product__name">{item.name}</h3>
             <span className="product__sector t-small">{t.products.sectors[sector]}</span>
           </header>
-          <h3 className="t-h2 product__name">{item.name}</h3>
-          <p className="muted">{item.summary}</p>
-          {item.modules && (
-            <div className="product__modules">
-              <p className="product__modules-label t-small">{t.products.modulesLabel}</p>
-              <ul>
-                {item.modules.map((m) => (
-                  <li key={m}>{m}</li>
-                ))}
-              </ul>
-            </div>
+          <p className="muted product__summary">{item.summary}</p>
+          {mobile && modules ? (
+            <>
+              <button
+                type="button"
+                className="product__toggle"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpenId(open ? null : id)}
+              >
+                {t.products.details}
+                <ChevronDown size={16} aria-hidden="true" />
+              </button>
+              <div
+                id={panelId}
+                className="product__panel"
+                onTransitionEnd={(e) => {
+                  if (open && e.propertyName === 'grid-template-rows') keepInView(e.currentTarget.closest('article'));
+                }}
+              >
+                <div>{modules}</div>
+              </div>
+            </>
+          ) : (
+            modules
           )}
         </article>
       </li>
@@ -104,7 +176,7 @@ export default function Products() {
   };
 
   return (
-    <section id="products" className="section section--ivory" aria-labelledby="products-title">
+    <section ref={sectionRef} id="products" className="section section--ivory" aria-labelledby="products-title">
       <div className="container">
         <SectionHeader
           id="products-title"
@@ -113,26 +185,29 @@ export default function Products() {
           subtitle={t.products.subtitle}
         />
 
-        <div className="chips" role="group" aria-label={t.products.filterLabel}>
+        <div ref={chipsRef} className="chips" role="group" aria-label={t.products.filterLabel}>
           {filters.map((f) => (
             <button
               key={f}
               type="button"
               className="chip"
               aria-pressed={filter === f}
-              onClick={() => selectFilter(f)}
+              onClick={(e) => selectFilter(f, e.currentTarget)}
             >
               {f === 'all' ? t.products.all : t.products.sectors[f]}
+              <span className="chip__count">
+                {f === 'all' ? products.length : products.filter((p) => p.sector === f).length}
+              </span>
             </button>
           ))}
         </div>
 
         <div ref={gridRef} id="products-grid" className="products-wrap">
           {featured.length > 0 && <ul className="products products--featured">{featured.map(renderCard)}</ul>}
-          {(others.length > 0 || folded) && (
+          {(others.length > 0 || (folded && !mobile)) && (
             <ul className="products">
               {others.map(renderCard)}
-              {folded && (
+              {folded && !mobile && (
                 <li>
                   <button
                     type="button"
@@ -152,16 +227,16 @@ export default function Products() {
           )}
         </div>
 
-        {collapsible && expanded && (
+        {collapsible && (expanded || mobile) && (
           <div className="products-collapse">
             <button
               type="button"
               className="btn btn--secondary"
-              aria-expanded="true"
+              aria-expanded={expanded}
               aria-controls="products-grid"
-              onClick={collapse}
+              onClick={expanded ? collapse : () => setExpanded(true)}
             >
-              {t.products.showLess}
+              {expanded ? t.products.showLess : t.products.showMore}
             </button>
           </div>
         )}

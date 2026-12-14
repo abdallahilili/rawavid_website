@@ -10,8 +10,8 @@ const at = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /**
  * Ligne de progression fixée en bas de l'écran : une petite image posée sur sa pointe avance avec le défilement
- * jusqu'à l'arrivée (juste avant Contact) et se transforme en route : tablette de pierre gravée, papiers,
- * imprimante, scanner, nuage.
+ * jusqu'à l'arrivée (juste avant Contact) et se transforme en route : tablette de pierre gravée, peau écrite
+ * à l'encre, papiers, imprimante, nuage.
  *
  * Un clic sur l'image (ou sur son texte) ouvre le message de l'étape et le garde ouvert ; un nouveau clic,
  * un clic ailleurs ou Échap le referme. Sans animation demandée (« réduire les animations »), la ligne

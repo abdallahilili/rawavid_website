@@ -62,13 +62,19 @@
   border-color: var(--navy);
 }
 
+/* Icône et secteur sur une ligne, le nom en dessous (sur mobile, voir en bas : nom à côté de l'icône). */
 .product__head {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon sector"
+    "name name";
   align-items: center;
   gap: var(--space-2);
 }
 
 .product__icon {
+  grid-area: icon;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -81,11 +87,13 @@
 }
 
 .product__sector {
+  grid-area: sector;
   color: var(--technical-blue);
   font-weight: 600;
 }
 
 .product__name {
+  grid-area: name;
   font-size: 22px;
   line-height: 1.4;
 }
@@ -158,4 +166,222 @@
 
 .products-collapse .btn--secondary:hover {
   background: var(--white);
+}
+
+.chip__count {
+  display: none;
+}
+
+/* ---------- Version compacte mobile (même seuil que MOBILE dans Products.tsx) ---------- */
+
+@media (max-width: 767px) {
+  #products {
+    padding-block-start: var(--space-4);
+  }
+
+  #products .section-head {
+    gap: var(--space-1);
+    margin-block-end: var(--space-1);
+  }
+
+  /* Une seule ligne qui défile, collée sous l'en-tête, d'un bord à l'autre de l'écran. */
+  .chips {
+    position: sticky;
+    top: calc(var(--header-h) + 1px);
+    z-index: 5;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--page-margin)) var(--space-1);
+    padding: var(--space-1) var(--page-margin);
+    background: var(--warm-ivory);
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .chip__count {
+    display: inline;
+    color: var(--technical-blue);
+    font-size: 12px;
+  }
+
+  .chip[aria-pressed="true"] .chip__count {
+    color: var(--desert-sand);
+  }
+
+  .products-wrap,
+  .products {
+    gap: 12px;
+  }
+
+  .product {
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
+  .product__head {
+    grid-template-areas:
+      "icon name"
+      "icon sector";
+    column-gap: 12px;
+    row-gap: 0;
+  }
+
+  .product__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .product__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .product__name {
+    align-self: end;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .product__sector {
+    align-self: start;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .product__summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  /* Fiche ouverte : la description s'affiche en entier avec la liste. */
+  .product.is-open .product__summary {
+    display: block;
+  }
+
+  .product__toggle {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .product__toggle svg {
+    transition: transform 0.25s ease;
+  }
+
+  .product__toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  /* Accordéon : la rangée passe de 0 à la hauteur du contenu. Replié, il occupe aussi l'écart de la fiche. */
+  .product__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-block-start: calc(-1 * var(--space-1));
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.3s ease,
+      margin 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .product__panel > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .product.is-open .product__panel {
+    grid-template-rows: 1fr;
+    margin-block-start: 0;
+    visibility: visible;
+  }
+
+  .product__panel .product__modules {
+    padding-block-start: var(--space-1);
+  }
+
+  .product__panel .product__modules li {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .products-collapse {
+    margin-block-start: var(--space-3);
+  }
+
+  /* Barre de parcours tant que la section occupe le bas de l'écran : petite image seule sur un fond plein,
+     réduite à la ligne pendant le défilement. */
+  html.has-journey-dock #products {
+    padding-block-end: calc(var(--space-5) + var(--space-2));
+  }
+
+  html.is-products-docked .journey-dock::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: -1;
+    height: 48px;
+    border-top: 1px solid var(--line);
+    background: var(--warm-ivory);
+    transition: height 0.25s ease;
+  }
+
+  html.is-products-docked .journey-dock__head {
+    transform-origin: center bottom;
+    transition:
+      scale 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  html.is-products-docked .journey-dock:not([data-open]) .journey-dock__head {
+    scale: 0.75;
+  }
+
+  html.is-products-docked .journey-dock:not([data-open]) .journey-dock__chip {
+    display: none;
+  }
+
+  html.is-products-docked.is-scrolling .journey-dock:not([data-open])::before {
+    height: 16px;
+  }
+
+  html.is-products-docked.is-scrolling .journey-dock:not([data-open]) .journey-dock__head {
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product__panel,
+  .product__toggle svg {
+    transition: none;
+  }
 }

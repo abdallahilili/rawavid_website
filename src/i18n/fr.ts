@@ -36,16 +36,16 @@ const fr: Dictionary = {
         text: "Les hommes ont commencé par enregistrer sur des tablettes de pierre : un travail manuel qui prend du temps.",
       },
       {
+        title: 'Peaux et encre',
+        text: "Après la pierre viennent les peaux, écrites au calame et à l'encre : plus légères, mais longues à recopier.",
+      },
+      {
         title: 'Administration papier',
         text: "Puis les dossiers et les papiers s'accumulent, et retrouver une information devient lent.",
       },
       {
         title: 'Modernisation',
         text: "Vient la modernisation : des équipements récents et des outils qui organisent le travail.",
-      },
-      {
-        title: 'Transformation numérique',
-        text: "Le document devient une donnée numérique, que l'on peut chercher et partager.",
       },
       {
         title: 'Entreprise connectée',
@@ -68,6 +68,8 @@ const fr: Dictionary = {
     all: 'Tous',
     modulesLabel: 'Comprend',
     showAll: 'Voir tous les produits',
+    showMore: 'Voir plus',
+    details: 'Détails',
     showLess: 'Voir moins',
     sectors: {
       education: 'Éducation',

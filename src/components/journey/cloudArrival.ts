@@ -10,17 +10,19 @@ const ARC = 60;
 /**
  * Métamorphose de l'arrivée : le petit nuage de la 5e étape quitte la ligne, s'envole en grandissant jusqu'à sa
  * place dans la grande scène (#journey-end), puis ses trois nœuds deviennent l'ordinateur, le serveur et le
- * téléphone. En remontant, tout se rejoue à l'envers et le nuage revient sur la ligne.
+ * téléphone. Quand Contact entre à l'écran, tout se rejoue à l'envers : le nuage rétrécit et revient marquer le
+ * bout de la ligne, qui reste affichée. Même chose en remontant au-dessus de l'arrivée.
  *
  * À appeler dans le contexte d'animation de la ligne ; renvoie le nettoyage de ce que GSAP n'annule pas seul.
  */
 export function createCloudArrival(dock: HTMLElement, arrival: HTMLElement) {
+  const contact = document.getElementById('contact');
   const scene = arrival.querySelector<SVGSVGElement>('.jd-scene');
   const flight = scene?.querySelector<SVGGElement>('.je-flight');
   const track = dock.querySelector<HTMLElement>('.journey-dock__track');
   const head = dock.querySelector<HTMLElement>('.journey-dock__head');
   const sprite = dock.querySelector<HTMLElement>('.journey-dock__sprite:last-child');
-  if (!scene || !flight || !track || !head || !sprite) return () => {};
+  if (!contact || !scene || !flight || !track || !head || !sprite) return () => {};
 
   const state = { t: 0 };
 
@@ -94,7 +96,7 @@ export function createCloudArrival(dock: HTMLElement, arrival: HTMLElement) {
   let landed = false;
   let first = true;
   const sync = (self: ScrollTrigger) => {
-    const next = self.progress > 0;
+    const next = self.progress > 0 && self.progress < 1;
     const opening = first;
     first = false;
     if (next === landed) return;
@@ -115,7 +117,16 @@ export function createCloudArrival(dock: HTMLElement, arrival: HTMLElement) {
       else timeline.reverse();
     }
   };
-  ScrollTrigger.create({ trigger: arrival, start: 'top 45%', end: 'max', onUpdate: sync, onRefresh: sync });
+  ScrollTrigger.create({
+    trigger: arrival,
+    start: 'top 45%',
+    endTrigger: contact,
+    // Contact entre à l'écran. Sur un écran très haut, où il se voit dès l'arrivée, le retour attend tout de même
+    // 15 % d'écran après l'envol.
+    end: () => `top ${Math.round(Math.min(window.innerHeight * 0.8, arrival.offsetHeight + window.innerHeight * 0.3))}px`,
+    onUpdate: sync,
+    onRefresh: sync,
+  });
 
   return () => {
     dock.classList.remove('is-launched', 'is-arrived');

@@ -36,16 +36,16 @@ const en: Dictionary = {
         text: 'People first recorded information on stone tablets: manual work that takes time.',
       },
       {
+        title: 'Hides and ink',
+        text: 'After stone came hides, written with a reed pen and ink: lighter, but slow to copy.',
+      },
+      {
         title: 'Paper administration',
         text: 'Then files and paperwork pile up, and finding information gets slower.',
       },
       {
         title: 'Modernisation',
         text: 'Then comes modernisation: modern equipment and tools that organise the work.',
-      },
-      {
-        title: 'Digital transformation',
-        text: 'The document becomes digital data that can be searched and shared.',
       },
       {
         title: 'Connected enterprise',
@@ -68,6 +68,8 @@ const en: Dictionary = {
     all: 'All',
     modulesLabel: 'Includes',
     showAll: 'View all products',
+    showMore: 'Show more',
+    details: 'Details',
     showLess: 'Show less',
     sectors: {
       education: 'Education',

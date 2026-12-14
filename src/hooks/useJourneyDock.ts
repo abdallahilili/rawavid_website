@@ -9,7 +9,8 @@ const TELL_MS = 3600;
 
 /**
  * Fait avancer la ligne fixée en bas de l'écran avec le défilement, du haut de la page jusqu'à l'arrivée
- * (#journey-end, juste avant Contact), où le petit nuage devient la grande scène et la ligne s'efface.
+ * (#journey-end, juste avant Contact), où le petit nuage devient la grande scène et la ligne s'efface, jusqu'à
+ * l'entrée de Contact, où le nuage revient sur la ligne.
  *
  * `--p` (0 à 1) place la pointe de la ligne ; `onStage` reçoit l'étape courante (0 à 4).
  * Mouvement réduit demandé : rien n'est construit, la ligne reste masquée.
