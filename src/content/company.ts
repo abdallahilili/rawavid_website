@@ -3,11 +3,12 @@ import type { Locale } from '../i18n/locales';
 /**
  * Informations publiques de l'entreprise.
  *
- * Source : l'en-tête officiel de la société (docs/روافد — دليل الهوية/assets/Logos/Rawafid-entete (2).pdf).
+ * Source : l'en-tête officiel de la société (docs/روافد — دليل الهوية/assets/Logos/Rawafid-entete (2).pdf) ;
+ * email, téléphone et WhatsApp fournis par le client le 2026-12-14 (ils remplacent ceux de l'en-tête).
  * Rien n'est inventé ici : un champ non fourni par le client reste vide.
  * - `email` vide : le formulaire de contact n'est pas affiché.
  * - `phones` vide, `whatsapp` vide : le lien correspondant n'est pas affiché.
- * Format : numéros internationaux avec l'indicatif du pays ; whatsapp en chiffres seuls.
+ * Format : numéros internationaux avec l'indicatif du pays (affichés tels quels, les liens ne gardent que les chiffres).
  */
 export const company: {
   legalName: string;
@@ -28,8 +29,7 @@ export const company: {
   },
   // Repère exact fourni par le client (corrigé le 2026-12-12 : 18.083008, -15.975965).
   mapQuery: '18.083008399570918,-15.975964810703415',
-  email: 'contact@rawafid.mr',
-  // L'en-tête écrit « +222 46 63 59 96 · 31 17 70 08 » : l'indicatif +222 s'applique aux deux numéros.
-  phones: ['+222 46 63 59 96', '+222 31 17 70 08'],
-  whatsapp: '',
+  email: 'contact@rawafid-mr.com',
+  phones: ['+222 22 59 24 24'],
+  whatsapp: '+222 22 59 24 24',
 };

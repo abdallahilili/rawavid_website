@@ -1,14 +1,15 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react';
+import { useState, type ChangeEvent, type ComponentType, type FormEvent } from 'react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { company } from '../content/company';
 import { buildMailto } from '../lib/mailto';
 import SectionHeader from './ui/SectionHeader';
+import WhatsAppIcon from './ui/WhatsAppIcon';
 import './Contact.css';
 
 interface Channel {
-  Icon: LucideIcon;
+  Icon: ComponentType<{ size?: number | string }>;
   label: string;
   /** Une ou plusieurs valeurs (deux numéros de téléphone, par exemple), chacune avec son lien éventuel. */
   values: { text: string; href?: string }[];
@@ -43,7 +44,7 @@ export default function Contact() {
   }
   if (company.whatsapp) {
     channels.push({
-      Icon: MessageCircle,
+      Icon: WhatsAppIcon,
       label: t.contact.whatsappLabel,
       values: [{ text: company.whatsapp, href: `https://wa.me/${company.whatsapp.replace(/\D/g, '')}` }],
     });

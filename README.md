@@ -54,7 +54,7 @@ Une ligne fixée en bas de l'écran avance avec le défilement, du haut de la pa
 
 ### Coordonnées de contact
 
-`email`, `phones` et `address` viennent de l'en-tête officiel de la société (`docs/روافد — دليل الهوية/assets/Logos/Rawafid-entete (2).pdf`). `whatsapp` est vide : rien n'est affiché tant qu'il n'est pas renseigné.
+`address` vient de l'en-tête officiel de la société (`docs/روافد — دليل الهوية/assets/Logos/Rawafid-entete (2).pdf`) ; `email`, `phones` et `whatsapp` ont été fournis par le client. Un champ vide n'est pas affiché.
 Dès que `email` est rempli, le formulaire apparaît. Il n'y a pas de serveur : l'envoi ouvre l'application de messagerie du visiteur avec un message prêt à partir (`mailto:`).
 
 Le pied de page affiche un petit widget de localisation (aperçu Google Maps, non interactif, qui ouvre Google Maps au clic). Il est alimenté par `mapQuery` dans `company.ts` : les coordonnées exactes fournies par le client (`18.083008399570918,-15.975964810703415`), qui affichent un pin. Pour déplacer le pin, changer ces coordonnées (ou y mettre une adresse).
