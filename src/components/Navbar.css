@@ -124,6 +124,13 @@ html[dir="ltr"] .site-nav {
   }
 }
 
+/* Petits écrans de bureau : les liens se resserrent pour tenir sur une ligne. */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .site-nav__link {
+    padding-inline: 12px;
+  }
+}
+
 /* Bouton de langue, pareil au bouton du menu. */
 .lang-cycle {
   display: inline-flex;
