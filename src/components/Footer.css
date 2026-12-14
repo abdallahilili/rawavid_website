@@ -5,14 +5,11 @@
   padding-block: var(--space-5) var(--space-3);
 }
 
-.footer__cta-title,
-.footer__cta-text,
 .footer__about,
 .footer__heading,
 .footer__list a,
 .footer__text,
 .footer__map span,
-.footer__ids li,
 .footer__top span {
   unicode-bidi: plaintext;
   text-align: right;
@@ -26,7 +23,8 @@
   pointer-events: none;
 }
 
-.footer__decor .rings {
+/* Le coin reste le même dans les trois langues (Rings.css retourne le dessin de gauche à droite). */
+.footer .footer__decor .rings {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -48,60 +46,6 @@
   position: relative;
 }
 
-/* ---------- Bandeau d'appel à l'action ---------- */
-
-.footer__cta {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  overflow: hidden;
-  padding: var(--space-4) var(--space-3);
-  border: 1px solid var(--line-on-navy);
-  border-radius: calc(var(--radius-md) + 8px);
-  background: color-mix(in srgb, var(--technical-blue) 40%, var(--navy));
-}
-
-.footer__cta::after {
-  content: "";
-  position: absolute;
-  top: -120px;
-  right: -80px;
-  width: 240px;
-  height: 240px;
-  border: 24px solid color-mix(in srgb, var(--warm-ivory) 5%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.footer__cta-title {
-  color: var(--white);
-}
-
-.footer__cta-text {
-  color: var(--on-navy-muted);
-}
-
-.footer__cta-actions {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.footer__wa {
-  border: 1px solid color-mix(in srgb, var(--warm-ivory) 35%, transparent);
-  color: var(--warm-ivory);
-}
-
-.footer__wa:hover {
-  border-color: var(--desert-sand);
-  color: var(--desert-sand);
-}
-
 /* ---------- Colonnes ---------- */
 
 .footer__grid {
@@ -109,7 +53,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-4) var(--space-3);
   align-items: start;
-  margin-block-start: var(--space-5);
 }
 
 .footer__brand,
@@ -134,7 +77,8 @@
   gap: 12px;
 }
 
-.footer__social a {
+.footer__social a,
+.footer__social span {
   display: grid;
   place-items: center;
   width: 44px;
@@ -142,7 +86,6 @@
   border: 1px solid var(--line-on-navy);
   border-radius: var(--radius-sm);
   color: var(--warm-ivory);
-  font-weight: 700;
 }
 
 .footer__social a:hover {
@@ -278,10 +221,6 @@
 
 /* Quatre colonnes : marque, société, services, contact. */
 @media (min-width: 960px) {
-  .footer__cta {
-    padding-inline: var(--space-4);
-  }
-
   .footer__grid {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.1fr);
     gap: var(--space-4);

@@ -6,6 +6,7 @@ import { watchDockZone } from '../lib/dockZone';
 import Logo from './ui/Logo';
 import Rings from './ui/Rings';
 import WhatsAppIcon from './ui/WhatsAppIcon';
+import { FacebookIcon, GitHubIcon, LinkedInIcon } from './ui/SocialIcons';
 import './Footer.css';
 
 const digits = (phone: string) => phone.replace(/\D/g, '');
@@ -26,13 +27,13 @@ export default function Footer() {
     { href: '#process', label: t.nav.process },
   ];
   const whatsappHref = company.whatsapp ? `https://wa.me/${digits(company.whatsapp)}` : '';
-  // Seules les pages dont l'adresse est renseignée dans company.ts sont affichées.
+  // Une adresse vide dans company.ts : l'icône est affichée sans lien (aucun lien mort ni inventé).
   const socials: { name: string; href: string; glyph: ReactNode }[] = [
-    { name: 'LinkedIn', href: company.social.linkedin, glyph: 'in' },
-    { name: 'Facebook', href: company.social.facebook, glyph: 'f' },
-    { name: 'X', href: company.social.x, glyph: 'X' },
+    { name: 'Facebook', href: company.social.facebook, glyph: <FacebookIcon /> },
+    { name: 'LinkedIn', href: company.social.linkedin, glyph: <LinkedInIcon /> },
+    { name: 'GitHub', href: company.social.github, glyph: <GitHubIcon /> },
     { name: 'WhatsApp', href: whatsappHref, glyph: <WhatsAppIcon size={20} /> },
-  ].filter((s) => s.href);
+  ];
   const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`;
 
   return (
@@ -42,24 +43,6 @@ export default function Footer() {
       </div>
 
       <div className="container footer__inner">
-        <div className="footer__cta">
-          <div>
-            <h2 className="t-h2 footer__cta-title">{t.footer.ctaTitle}</h2>
-            <p className="footer__cta-text">{t.footer.ctaText}</p>
-          </div>
-          <div className="footer__cta-actions">
-            <a className="btn btn--on-navy" href="#contact">
-              {t.footer.ctaButton}
-            </a>
-            {whatsappHref && (
-              <a className="btn footer__wa" href={whatsappHref} {...external}>
-                <WhatsAppIcon size={20} />
-                {t.contact.whatsappLabel}
-              </a>
-            )}
-          </div>
-        </div>
-
         <div className="footer__grid">
           <div className="footer__brand">
             <Logo tone="reversed" />
@@ -67,9 +50,15 @@ export default function Footer() {
             <ul className="footer__social">
               {socials.map((s) => (
                 <li key={s.name}>
-                  <a href={s.href} aria-label={s.name} title={s.name} {...external}>
-                    {s.glyph}
-                  </a>
+                  {s.href ? (
+                    <a href={s.href} aria-label={s.name} title={s.name} {...external}>
+                      {s.glyph}
+                    </a>
+                  ) : (
+                    <span role="img" aria-label={s.name} title={s.name}>
+                      {s.glyph}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -141,14 +130,23 @@ export default function Footer() {
         </div>
 
         <div className="footer__legal t-small">
+          {/* Le sens de chaque texte est isolé dans <bdi> : les séparateurs restent du même côté dans les trois langues. */}
           <ul className="footer__ids">
             <li>
-              <strong>{company.legalName[locale]}</strong>
+              <strong>
+                <bdi>{company.legalName[locale]}</bdi>
+              </strong>
             </li>
-            {company.nif && <li dir="ltr">NIF {company.nif}</li>}
-            {/* L'année du HTML pré-généré est celle de la compilation : React la corrige sans signaler d'écart. */}
-            <li suppressHydrationWarning>
-              © {new Date().getFullYear()} {t.footer.rights}
+            {company.nif && (
+              <li>
+                <bdi dir="ltr">NIF {company.nif}</bdi>
+              </li>
+            )}
+            <li>
+              {/* L'année du HTML pré-généré est celle de la compilation : React la corrige sans signaler d'écart. */}
+              <bdi suppressHydrationWarning>
+                © {new Date().getFullYear()} {t.footer.rights}
+              </bdi>
             </li>
           </ul>
           <a className="footer__top" href="#top">

@@ -20,8 +20,8 @@ export const company: {
   whatsapp: string;
   /** Numéro d'identification fiscale, affiché en bas de page. */
   nif: string;
-  /** Pages sociales : une adresse vide n'affiche pas son icône. */
-  social: { linkedin: string; facebook: string; x: string };
+  /** Pages sociales : tant qu'une adresse est vide, son icône s'affiche sans lien. */
+  social: { facebook: string; linkedin: string; github: string };
 } = {
   // Nom demandé par le client le 2026-12-14 (« الرقمية ») ; le guide et l'en-tête PDF écrivent encore « العامة ».
   legalName: {
@@ -42,5 +42,5 @@ export const company: {
   whatsapp: '+222 22 59 24 24',
   // Repris de l'en-tête officiel ; affiché à la demande du client (maquette du pied de page, 2026-12-14).
   nif: '01564798',
-  social: { linkedin: '', facebook: '', x: '' },
+  social: { facebook: '', linkedin: '', github: '' },
 };

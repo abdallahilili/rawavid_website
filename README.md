@@ -74,7 +74,7 @@ Une ligne fixée en bas de l'écran avance avec le défilement, du haut de la pa
 `address` vient de l'en-tête officiel de la société (`docs/روافد — دليل الهوية/assets/Logos/Rawafid-entete (2).pdf`) ; `email`, `phones` et `whatsapp` ont été fournis par le client. Un champ vide n'est pas affiché.
 Dès que `email` est rempli, le formulaire apparaît. Il n'y a pas de serveur : l'envoi ouvre l'application de messagerie du visiteur avec un message prêt à partir (`mailto:`).
 
-Le pied de page propose un lien « Google Maps » vers `mapQuery` (coordonnées exactes fournies par le client). Ses icônes sociales n'apparaissent que si leur adresse est renseignée dans `company.social` ; `nif` est affiché en bas de page.
+Le pied de page propose un lien « Google Maps » vers `mapQuery` (coordonnées exactes fournies par le client). Les icônes Facebook, LinkedIn et GitHub deviennent des liens dès que leur adresse est renseignée dans `company.social` ; `nif` est affiché en bas de page.
 
 ### Ajouter un produit
 
