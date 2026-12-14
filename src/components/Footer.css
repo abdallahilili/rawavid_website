@@ -77,24 +77,14 @@
   width: calc(100% - 2 * var(--page-margin));
   max-width: var(--container-max);
   padding-inline: 0;
-  /* Une seule ligne, au centre : la place ne change pas avec la langue, le sens de lecture suit la page. */
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: var(--space-1);
+  /* Deux lignes au centre : la place ne change pas avec la langue, le sens de lecture suit la page. */
+  display: grid;
+  justify-items: center;
   text-align: center;
   margin-block-start: var(--space-4);
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--line-on-navy);
   color: var(--on-navy-muted);
-}
-
-/* Petits écrans : texte un peu plus petit pour que la ligne du bas tienne d'un seul tenant. */
-@media (max-width: 479px) {
-  .footer__legal {
-    column-gap: 4px;
-    font-size: 11px;
-  }
 }
 
 /* Tablette : la marque sur toute la largeur, puis les coordonnées et la carte côte à côte. */
