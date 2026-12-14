@@ -2,9 +2,21 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#172D49" />
+    <script>
+      // Visiteur ayant déjà choisi le français ou l'anglais : la racine le renvoie vers sa langue.
+      // Seulement à la racine ; les moteurs de recherche n'ont pas de préférence enregistrée.
+      try {
+        var saved = localStorage.getItem('rawafid-locale');
+        if (location.pathname === '/' && (saved === 'fr' || saved === 'en')) {
+          location.replace('/' + saved + '/' + location.search + location.hash);
+        }
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="روافد للخدمات الرقمية، نواكشوط: أنظمة معلومات وتطبيقات ويب وجوال للمؤسسات العمومية والشركات الخاصة."

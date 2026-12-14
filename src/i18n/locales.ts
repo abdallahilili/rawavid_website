@@ -12,3 +12,13 @@ export const LOCALES: readonly { code: Locale; short: string; name: string; dir:
 export function isLocale(value: unknown): value is Locale {
   return value === 'ar' || value === 'fr' || value === 'en';
 }
+
+/** Adresse de chaque langue : l'arabe à la racine, le français et l'anglais dans leur dossier. */
+export function pathFor(locale: Locale): string {
+  return locale === DEFAULT_LOCALE ? '/' : `/${locale}/`;
+}
+
+export function localeFromPath(pathname: string): Locale {
+  const first = pathname.split('/')[1];
+  return isLocale(first) ? first : DEFAULT_LOCALE;
+}

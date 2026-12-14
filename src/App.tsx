@@ -1,4 +1,4 @@
-import { I18nProvider, useI18n } from './i18n';
+import { I18nProvider, useI18n, type Locale } from './i18n';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -42,9 +42,9 @@ function Page() {
   );
 }
 
-export default function App() {
+export default function App({ initialLocale }: { initialLocale: Locale }) {
   return (
-    <I18nProvider>
+    <I18nProvider initialLocale={initialLocale}>
       <Page />
     </I18nProvider>
   );

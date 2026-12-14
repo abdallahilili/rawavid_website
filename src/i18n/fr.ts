@@ -2,9 +2,9 @@ import type { Dictionary } from './ar';
 
 const fr: Dictionary = {
   meta: {
-    title: 'Rawafid — Votre partenaire pour la transformation numérique',
+    title: 'Rawafid — Transformation numérique en Mauritanie',
     description:
-      "Rawafid Digital Services, Nouakchott : systèmes d'information, applications web et mobiles pour les institutions publiques et les entreprises privées.",
+      "Rawafid Digital Services, Nouakchott, Mauritanie : systèmes d'information, applications web et mobiles et formation pour institutions et entreprises.",
   },
   a11y: {
     skip: 'Aller au contenu',

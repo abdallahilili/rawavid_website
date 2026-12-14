@@ -54,7 +54,8 @@ export default function Footer() {
       </div>
 
       <div className="container footer__legal t-small">
-        <span>
+        {/* L'année du HTML pré-généré est celle de la compilation : React la corrige sans signaler d'écart. */}
+        <span suppressHydrationWarning>
           © {new Date().getFullYear()} · {t.footer.rights}
         </span>
         <span>{company.legalName[locale]}</span>

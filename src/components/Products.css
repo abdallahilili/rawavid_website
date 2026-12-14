@@ -46,6 +46,12 @@
   display: flex;
 }
 
+/* `display` ci-dessus l'emporterait sur l'attribut `hidden`. */
+.products[hidden],
+.products > li[hidden] {
+  display: none;
+}
+
 .product {
   display: flex;
   flex-direction: column;

@@ -2,9 +2,9 @@ import type { Dictionary } from './ar';
 
 const en: Dictionary = {
   meta: {
-    title: 'Rawafid — Your partner for digital transformation',
+    title: 'Rawafid — Digital transformation in Mauritania',
     description:
-      'Rawafid Digital Services, Nouakchott: information systems, web and mobile applications for public institutions and private companies.',
+      'Rawafid Digital Services, Nouakchott, Mauritania: information systems, web and mobile applications and training for institutions and companies.',
   },
   a11y: {
     skip: 'Skip to content',

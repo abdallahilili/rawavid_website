@@ -13,11 +13,27 @@ Site vitrine de Rawafid (arabe par défaut, français, anglais). Il applique le 
 | Commande | Rôle |
 |---|---|
 | `npm run dev` | Serveur de développement (http://localhost:5173) |
-| `npm run build` | `tsc` puis build de production dans `dist/` |
+| `npm run build` | `tsc`, build de production dans `dist/`, puis une page HTML par langue, la page 404 et le sitemap |
+| `npm run check:seo` | Contrôle le contenu de `dist/` (à lancer après `build`) |
 | `npm run check:content` | Règles du client et du guide (voir ci-dessous) |
 | `npm test` | Tests de `src/lib/mailto.ts` |
 | `npm run lint` | ESLint |
 | `npm run verify` | Tout ce qui précède, dans l'ordre |
+
+## Adresses et référencement
+
+| Adresse | Langue |
+|---|---|
+| `/` | arabe (et `x-default`) |
+| `/fr/` | français |
+| `/en/` | anglais |
+
+L'hôte de référence est `https://www.rawafid-mr.com` (`src/seo/site.ts`) ; `rawafid-mr.com` y redirige. S'il change, mettre à jour aussi `public/robots.txt` et `scripts/seo.test.mjs`.
+
+- Les pages sont pré-générées à la compilation (`src/entry-server.tsx`, `scripts/prerender.mjs`), puis reprises par React dans le navigateur. Tout code exécuté pendant le rendu doit donc fonctionner sans `window`.
+- Canonical, hreflang, Open Graph, Twitter Card et données structurées : `src/seo/head.ts`. Titres et descriptions : clé `meta` des trois dictionnaires.
+- Le titre et la description ne décrivent que des informations présentes sur le site.
+- Image de partage : `public/og-image.png` (1200 × 630). Elle reprend le nom de la société : la refaire s'il change.
 
 ## Règles vérifiées automatiquement
 
@@ -39,6 +55,7 @@ Site vitrine de Rawafid (arabe par défaut, français, anglais). Il applique le 
 | La ligne du bas (distance, étapes, durée du message) | `src/hooks/useJourneyDock.ts`, `src/components/journey/Journey.css` |
 | La section « Qui sommes-nous » (texte, repères chiffrés) | `src/content/about.ts` |
 | Les textes (arabe, français, anglais) | `src/i18n/ar.ts`, `fr.ts`, `en.ts` |
+| Les balises de référencement et les données structurées | `src/seo/head.ts` |
 | Les partenaires et leurs logos | `src/content/partners.ts`, `public/partners/` |
 | Les technologies | `src/content/technologies.ts` |
 

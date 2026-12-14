@@ -28,7 +28,7 @@ export default function Products() {
   const chipsRef = useRef<HTMLDivElement>(null);
   const sectionRef = useCompactDock<HTMLElement>('is-products-docked');
   const gridRef = useScrollReveal<HTMLDivElement>({
-    items: '.product',
+    items: '.products > li:not([hidden]) > .product',
     refreshKey: filter,
     stagger: mobile ? 0.04 : 0.06,
     y: mobile ? 12 : 24,
@@ -48,9 +48,10 @@ export default function Products() {
   // Sur mobile : MOBILE_COUNT cartes, puis un simple bouton sous la liste.
   const collapsible = ordered.length > (mobile ? MOBILE_COUNT : INITIAL_COUNT + 1);
   const folded = collapsible && !expanded;
-  const shown = folded ? ordered.slice(0, count) : ordered;
-  const featured = shown.filter(hasModules);
-  const others = shown.filter((p) => !hasModules(p));
+  // Les produits repliés restent dans la page, seulement masqués : les moteurs de recherche les lisent tous.
+  const isHidden = (p: Product) => folded && ordered.indexOf(p) >= count;
+  const featured = ordered.filter(hasModules);
+  const others = ordered.filter((p) => !hasModules(p));
 
   /** Ordonnée du bas de la ligne de filtres lorsqu'elle est collée sous l'en-tête. */
   const stuckBottom = () => {
@@ -135,7 +136,7 @@ export default function Products() {
       </div>
     );
     return (
-      <li key={id} data-extra={revealed ? '' : undefined}>
+      <li key={id} hidden={isHidden(product)} data-extra={revealed ? '' : undefined}>
         <article className={open ? 'product is-open' : 'product'}>
           <header className="product__head">
             <span className="product__icon" aria-hidden="true">
@@ -203,9 +204,13 @@ export default function Products() {
         </div>
 
         <div ref={gridRef} id="products-grid" className="products-wrap">
-          {featured.length > 0 && <ul className="products products--featured">{featured.map(renderCard)}</ul>}
+          {featured.length > 0 && (
+            <ul className="products products--featured" hidden={featured.every(isHidden)}>
+              {featured.map(renderCard)}
+            </ul>
+          )}
           {(others.length > 0 || (folded && !mobile)) && (
-            <ul className="products">
+            <ul className="products" hidden={others.every(isHidden) && !(folded && !mobile)}>
               {others.map(renderCard)}
               {folded && !mobile && (
                 <li>

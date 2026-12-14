@@ -61,6 +61,35 @@ html[lang="en"] .hero__title {
   margin-block-start: var(--space-1);
 }
 
+/* Entrée en cascade (mêmes durées et décalages que l'ancienne timeline GSAP, courbe équivalente à power3.out). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title {
+    animation: hero-in 1s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    --from-y: 40px;
+  }
+
+  .hero__lead {
+    animation: hero-in 0.85s cubic-bezier(0.215, 0.61, 0.355, 1) 0.35s backwards;
+    --from-y: 26px;
+  }
+
+  .hero__actions > * {
+    animation: hero-in 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) 0.65s backwards;
+    --from-y: 20px;
+  }
+
+  .hero__actions > * + * {
+    animation-delay: 0.75s;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from-y));
+  }
+}
+
 /* Filet : trait fin sur toute la largeur, avec un court segment sable épais du côté du début de ligne. */
 .hero__rule {
   position: relative;
