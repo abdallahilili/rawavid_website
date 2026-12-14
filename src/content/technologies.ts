@@ -1,19 +1,18 @@
-export type TechCategory = 'frontend' | 'backend' | 'mobile' | 'cloud';
+export type TechCategory = 'frontend' | 'backend' | 'mobile' | 'cloud' | 'ai';
 
 export interface Technology {
   name: string;
-  /** Nom du fichier dans public/tech/ (sans .svg). Logos issus de devicon (MIT) ; ios.svg de simple-icons (CC0). */
+  /** Nom du fichier dans public/tech/ (sans .svg). Logos issus de devicon (MIT) . */
   logo: string;
 }
 
-/** Reprise de l'ancien site (liste non modifiée). À confirmer par le client. */
+/** Liste de l'ancien site, complétée à la demande du client (Firebase, Supabase, SonarQube, outils d'IA). À confirmer par lui. */
 export const technologies: Record<TechCategory, readonly Technology[]> = {
   frontend: [
     { name: 'React', logo: 'react' },
     { name: 'Next.js', logo: 'nextjs' },
     { name: 'TypeScript', logo: 'typescript' },
     { name: 'Tailwind CSS', logo: 'tailwindcss' },
-    { name: 'Vue.js', logo: 'vuejs' },
     { name: 'Vite', logo: 'vite' },
   ],
   backend: [
@@ -28,17 +27,25 @@ export const technologies: Record<TechCategory, readonly Technology[]> = {
     { name: 'React Native', logo: 'react-native' },
     { name: 'Flutter', logo: 'flutter' },
     { name: 'Expo', logo: 'expo' },
-    { name: 'iOS', logo: 'ios' },
-    { name: 'Android', logo: 'android' },
+    { name: 'Firebase', logo: 'firebase' },
+    { name: 'Supabase', logo: 'supabase' },
   ],
   cloud: [
     { name: 'AWS', logo: 'aws' },
     { name: 'Vercel', logo: 'vercel' },
     { name: 'Docker', logo: 'docker' },
     { name: 'Nginx', logo: 'nginx' },
-    { name: 'Redis', logo: 'redis' },
     { name: 'GitHub Actions', logo: 'github-actions' },
+    { name: 'SonarQube', logo: 'sonarqube' },
+  ],
+  ai: [
+    { name: 'Google Colab', logo: 'googlecolab' },
+    { name: 'Jupyter', logo: 'jupyter' },
+    { name: 'PyTorch', logo: 'pytorch' },
+    { name: 'TensorFlow', logo: 'tensorflow' },
+    { name: 'Hugging Face', logo: 'huggingface' },
+    { name: 'scikit-learn', logo: 'scikitlearn' },
   ],
 };
 
-export const techCategories: readonly TechCategory[] = ['frontend', 'backend', 'mobile', 'cloud'];
+export const techCategories: readonly TechCategory[] = ['frontend', 'backend', 'mobile', 'cloud', 'ai'];

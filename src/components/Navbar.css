@@ -146,6 +146,12 @@ html[dir="ltr"] .site-nav {
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .site-nav__link {
+    padding-inline: 4px;
+  }
+}
+
 /* Bouton de langue, pareil au bouton du menu. */
 .lang-cycle {
   display: inline-flex;

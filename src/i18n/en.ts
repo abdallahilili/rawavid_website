@@ -17,9 +17,10 @@ const en: Dictionary = {
   },
   nav: {
     about: 'About us',
-    products: 'Products',
-    services: 'Services',
-    partners: 'Partners',
+    products: 'Our products',
+    services: 'Our services',
+    partners: 'Our partners',
+    faq: 'FAQ',
     process: 'Process',
     contact: 'Contact us',
   },
@@ -186,6 +187,7 @@ const en: Dictionary = {
       backend: 'Servers and databases',
       mobile: 'Mobile',
       cloud: 'Cloud and deployment',
+      ai: 'Artificial intelligence',
     },
   },
   faq: {

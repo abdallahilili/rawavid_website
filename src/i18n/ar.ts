@@ -26,9 +26,10 @@ const ar = {
   },
   nav: {
     about: 'من نحن',
-    products: 'المنتجات',
-    services: 'الخدمات',
-    partners: 'الشركاء',
+    products: 'منتجاتنا',
+    services: 'خدماتنا',
+    partners: 'شركاؤنا',
+    faq: 'الأسئلة الشائعة',
     process: 'منهجية العمل',
     contact: 'تواصل معنا',
   },
@@ -162,6 +163,7 @@ const ar = {
       backend: 'الخوادم وقواعد البيانات',
       mobile: 'تطبيقات الجوال',
       cloud: 'السحابة والنشر',
+      ai: 'الذكاء الاصطناعي',
     } satisfies Record<TechCategory, string>,
   },
   faq: {

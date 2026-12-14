@@ -7,7 +7,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import './Navbar.css';
 
 // Sections suivies pour la mise en évidence du lien actif (toutes celles qui ont un lien dans la barre).
-const SECTION_IDS = ['about', 'services', 'products', 'partners', 'process'] as const;
+const SECTION_IDS = ['about', 'services', 'products', 'partners', 'faq'] as const;
 
 export default function Navbar() {
   const { t } = useI18n();
@@ -18,7 +18,7 @@ export default function Navbar() {
     { href: '#services', label: t.nav.services },
     { href: '#products', label: t.nav.products },
     { href: '#partners', label: t.nav.partners },
-    { href: '#process', label: t.nav.process },
+    { href: '#faq', label: t.nav.faq },
   ];
   const { headerRef, active } = useHeaderScroll<HTMLElement>(SECTION_IDS);
   const current = (href: string) => (href.slice(1) === active ? 'location' : undefined);

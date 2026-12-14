@@ -31,6 +31,11 @@ export default function Hero() {
         <HeroVisual />
       </div>
 
+      {/* Second calque des mêmes anneaux : seules les ondes animées, par-dessus l'illustration. */}
+      <div className="hero__rings hero__rings--front">
+        <Rings />
+      </div>
+
       {/* Filet de l'entête : trait fin et court segment sable du côté du logo. La ligne fixée en bas de l'écran
           (JourneyDock) prend sa place quand les animations sont actives. */}
       <div className="container">

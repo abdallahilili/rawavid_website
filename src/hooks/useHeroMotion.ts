@@ -18,7 +18,7 @@ export function useHeroMotion<T extends HTMLElement = HTMLElement>() {
 
       // Parallaxe légère : le texte part plus vite que les anneaux quand on quitte le Hero.
       const scrub = { trigger: root, start: 0, end: 'bottom top', scrub: true };
-      gsap.to(pick('.hero__rings'), { yPercent: 22, ease: 'none', scrollTrigger: scrub });
+      gsap.to(root.querySelectorAll('.hero__rings'), { yPercent: 22, ease: 'none', scrollTrigger: scrub });
       gsap.to(pick('.hero__copy'), { y: -56, opacity: 0.2, ease: 'none', scrollTrigger: scrub });
     });
   }, []);
