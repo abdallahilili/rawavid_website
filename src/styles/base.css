@@ -187,8 +187,8 @@ html:not([lang="ar"]) .eyebrow {
   color: var(--on-navy);
 }
 
-/* Séparation entre deux sections : une vague à la couleur de la section qui arrive, doublée d'un filet sable
-   (les affluents). Posée au-dessus de la section, elle mord sur la marge basse de la précédente. */
+/* Séparation entre deux sections : une vague à la couleur de la section qui arrive. Posée au-dessus de la
+   section, elle mord sur la marge basse de la précédente. */
 :root {
   --flow-h: clamp(32px, 5vw, 64px);
 }
@@ -199,9 +199,7 @@ html:not([lang="ar"]) .eyebrow {
 }
 
 .section::before,
-.section::after,
-.section--navy::before,
-.section--navy::after {
+.section--navy::before {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -218,30 +216,16 @@ html:not([lang="ar"]) .eyebrow {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 48C180 12 540 12 720 48S1260 84 1440 48V80H0Z'/%3E%3C/svg%3E");
 }
 
-.section::after,
-.section--navy::after {
-  background: var(--desert-sand);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 38C180 2 540 2 720 38S1260 74 1440 38V42C1260 78 900 78 720 42S180 6 0 42Z'/%3E%3C/svg%3E");
-}
-
 /* Une vague sur deux est retournée. */
-.section:nth-of-type(even)::before,
-.section:nth-of-type(even)::after {
+.section:nth-of-type(even)::before {
   transform: scaleX(-1);
-}
-
-/* Sous le Hero, pas de filet : il croiserait la ligne de progression fixée en bas de l'écran. */
-#about::after {
-  display: none;
 }
 
 /* La vague glisse avec le défilement (là où le navigateur le permet, et sauf mouvement réduit). */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .section::before,
-    .section::after,
-    .section--navy::before,
-    .section--navy::after {
+    .section--navy::before {
       animation: flow linear both;
       animation-timeline: view();
     }
