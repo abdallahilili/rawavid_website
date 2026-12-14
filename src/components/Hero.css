@@ -22,11 +22,28 @@
   pointer-events: none;
 }
 
+/* Texte puis illustration : l'un sous l'autre, côte à côte dès que l'écran est assez large. */
 .hero__inner {
   position: relative;
   flex: 1;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+@media (min-width: 960px) {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-content: center;
+    align-items: center;
+  }
+
+  /* L'illustration ne dépasse pas la hauteur visible : elle reste au-dessus de la ligne fixée en bas. */
+  .hero__inner .hv {
+    max-height: max(280px, calc(100svh - var(--header-h) - var(--flow-h) - 150px));
+  }
 }
 
 .hero__copy {
@@ -81,6 +98,11 @@ html[lang="en"] .hero__title {
   .hero__actions > * + * {
     animation-delay: 0.75s;
   }
+
+  .hero-visual {
+    animation: hero-in 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.3s backwards;
+    --from-y: 32px;
+  }
 }
 
 @keyframes hero-in {
@@ -111,10 +133,5 @@ html[lang="en"] .hero__title {
 @media (max-width: 639px) {
   .hero {
     padding-block-end: calc(var(--flow-h) + var(--space-1));
-  }
-
-  /* Le texte se place un peu au-dessus du centre : les anneaux occupent le bas de l'écran sans passer sous les boutons. */
-  .hero__copy {
-    padding-block-end: clamp(var(--space-5), 22svh, 200px);
   }
 }

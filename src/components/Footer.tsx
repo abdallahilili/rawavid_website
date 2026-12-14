@@ -20,7 +20,7 @@ export default function Footer() {
   useEffect(() => (ref.current ? watchDockZone(ref.current, 'is-footer-docked', 100) : undefined), []);
 
   const companyLinks = [
-    { href: '#about', label: t.footer.about },
+    { href: '#about', label: t.nav.about },
     { href: '#services', label: t.nav.services },
     { href: '#products', label: t.nav.products },
     { href: '#partners', label: t.nav.partners },

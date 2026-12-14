@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n';
 import { useHeroMotion } from '../hooks/useHeroMotion';
 import Rings from './ui/Rings';
+import HeroVisual from './HeroVisual';
 import './Hero.css';
 
 export default function Hero() {
@@ -27,6 +28,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
+        <HeroVisual />
       </div>
 
       {/* Filet de l'entête : trait fin et court segment sable du côté du logo. La ligne fixée en bas de l'écran

@@ -1,0 +1,171 @@
+/* Illustration du Hero (HeroVisual.tsx) : aplats et liserés seulement, couleurs du guide. */
+.hero-visual {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.hv {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Sens latin : le dessin se retourne, les éléments orientés (navigateur, logo, coche, batterie) restent droits. */
+html:not([dir="rtl"]) .hv {
+  transform: scaleX(-1);
+}
+
+html:not([dir="rtl"]) .hv .hv-keep {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Surfaces */
+.hv-white {
+  fill: var(--white);
+}
+
+.hv-paper {
+  fill: var(--paper);
+}
+
+.hv-ivory {
+  fill: var(--warm-ivory);
+}
+
+.hv-navy {
+  fill: var(--navy);
+}
+
+.hv-blue {
+  fill: var(--technical-blue);
+}
+
+.hv-sand {
+  fill: var(--desert-sand);
+}
+
+.hv-grey {
+  fill: var(--neutral-grey);
+}
+
+.hv-line {
+  fill: var(--line);
+}
+
+.hv-soft {
+  fill: color-mix(in srgb, var(--neutral-grey) 36%, var(--white));
+}
+
+.hv-sand-tint {
+  fill: color-mix(in srgb, var(--desert-sand) 28%, var(--white));
+}
+
+.hv-blue-tint {
+  fill: color-mix(in srgb, var(--technical-blue) 18%, var(--white));
+}
+
+.hv-on-navy-muted {
+  fill: var(--on-navy-muted);
+}
+
+.hv-card {
+  fill: var(--white);
+  stroke: var(--line);
+}
+
+.hv-field {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+
+.hv-float-card {
+  fill: var(--white);
+  stroke: var(--desert-sand);
+  stroke-width: 1.5;
+}
+
+.hv-phone {
+  fill: var(--navy);
+  stroke: var(--technical-blue);
+  stroke-width: 2;
+}
+
+.hv-island {
+  fill: color-mix(in srgb, var(--navy), black 45%);
+}
+
+/* Traits */
+.hv-rule {
+  fill: none;
+  stroke: var(--line);
+}
+
+.hv-spark {
+  fill: none;
+  stroke: var(--desert-sand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hv-signal {
+  stroke: var(--warm-ivory);
+  stroke-width: 2.5;
+}
+
+.hv-battery {
+  fill: none;
+  stroke: var(--on-navy-muted);
+}
+
+.hv-donut circle {
+  fill: none;
+  stroke-width: 13;
+}
+
+.hv-donut-a {
+  stroke: var(--navy);
+}
+
+.hv-donut-b {
+  stroke: var(--technical-blue);
+}
+
+.hv-donut-c {
+  stroke: var(--desert-sand);
+}
+
+/* Icônes (tracées en currentColor) */
+.hv-icon-navy {
+  color: var(--navy);
+}
+
+.hv-icon-grey {
+  color: var(--neutral-grey);
+}
+
+.hv-icon-ivory {
+  color: var(--on-navy-muted);
+}
+
+.hv-icon-sand {
+  color: var(--desert-sand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv-float {
+    animation: hv-float 6s ease-in-out infinite;
+  }
+
+  .hv-float--late {
+    animation-delay: -3s;
+  }
+}
+
+@keyframes hv-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}

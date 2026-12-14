@@ -124,10 +124,25 @@ html[dir="ltr"] .site-nav {
   }
 }
 
-/* Petits écrans de bureau : les liens se resserrent pour tenir sur une ligne. */
-@media (min-width: 1024px) and (max-width: 1099px) {
+/* Petits écrans de bureau : la barre se resserre pour tenir sur une ligne (le français est le plus long). */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header__bar,
+  .site-header__actions {
+    gap: 12px;
+  }
+
+  .site-nav__list {
+    gap: 0;
+  }
+
   .site-nav__link {
-    padding-inline: 12px;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+
+  .site-header__cta {
+    min-width: 168px;
+    padding-inline: var(--space-2);
   }
 }
 

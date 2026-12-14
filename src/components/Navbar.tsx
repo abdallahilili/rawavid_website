@@ -7,13 +7,14 @@ import LanguageSwitcher from './LanguageSwitcher';
 import './Navbar.css';
 
 // Sections suivies pour la mise en évidence du lien actif (toutes celles qui ont un lien dans la barre).
-const SECTION_IDS = ['services', 'products', 'partners', 'process'] as const;
+const SECTION_IDS = ['about', 'services', 'products', 'partners', 'process'] as const;
 
 export default function Navbar() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   const links = [
+    { href: '#about', label: t.nav.about },
     { href: '#services', label: t.nav.services },
     { href: '#products', label: t.nav.products },
     { href: '#partners', label: t.nav.partners },

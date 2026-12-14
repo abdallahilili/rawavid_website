@@ -5,8 +5,7 @@ import SectionHeader from './ui/SectionHeader';
 import './About.css';
 
 /**
- * « Qui sommes-nous ». Même gabarit que les autres sections (surtitre, titre, texte, puis contenu en dessous),
- * mais volontairement absente de la barre de navigation.
+ * « Qui sommes-nous ». Même gabarit que les autres sections (surtitre, titre, texte, puis contenu en dessous).
  * Une seule langue à la fois : en arabe, la section est en arabe seul (demande du client).
  */
 export default function About() {

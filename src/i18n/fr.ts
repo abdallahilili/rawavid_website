@@ -16,6 +16,7 @@ const fr: Dictionary = {
     next: 'Suivant',
   },
   nav: {
+    about: 'Qui sommes-nous',
     products: 'Produits',
     services: 'Services',
     partners: 'Partenaires',
@@ -249,7 +250,6 @@ const fr: Dictionary = {
     contactTitle: 'Contactez-nous',
     companyTitle: 'La société',
     servicesTitle: 'Nos services',
-    about: 'Qui sommes-nous',
     aboutText: "Votre partenaire pour la transformation numérique. Nous concevons des systèmes d'information et des applications, installons l'infrastructure et formons les équipes, pour les administrations publiques et les entreprises privées.",
     services: [
       'Sites et applications web',

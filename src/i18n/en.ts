@@ -16,6 +16,7 @@ const en: Dictionary = {
     next: 'Next',
   },
   nav: {
+    about: 'About us',
     products: 'Products',
     services: 'Services',
     partners: 'Partners',
@@ -245,7 +246,6 @@ const en: Dictionary = {
     contactTitle: 'Get in touch',
     companyTitle: 'Company',
     servicesTitle: 'Our services',
-    about: 'About us',
     aboutText: 'Your partner for digital transformation. We design information systems and applications, install infrastructure and train teams, for public administrations and private companies.',
     services: [
       'Websites and web applications',
