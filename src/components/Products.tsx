@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ChevronDown, Plus } from 'lucide-react';
+import { ChevronDown, ExternalLink, Plus } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -13,14 +13,14 @@ import './Products.css';
 type Filter = 'all' | SectorId;
 
 /** Nombre de produits visibles avant « Voir tous les produits » (la carte suivante est ce bouton). */
-const INITIAL_COUNT = 5;
+const INITIAL_COUNT = 6;
 /** Sur mobile : nombre de produits avant le bouton « Voir plus ». */
 const MOBILE_COUNT = 4;
 /** Version compacte ; même seuil que dans Products.css. */
 const MOBILE = '(max-width: 767px)';
 
 export default function Products() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
   const [openId, setOpenId] = useState<ProductId | null>(null);
@@ -170,6 +170,12 @@ export default function Products() {
             </>
           ) : (
             modules
+          )}
+          {product.example && (
+            <a className="product__example" href={product.example[locale]} target="_blank" rel="noopener noreferrer">
+              {t.products.example}
+              <ExternalLink size={16} aria-hidden="true" />
+            </a>
           )}
         </article>
       </li>

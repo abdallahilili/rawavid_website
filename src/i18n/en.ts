@@ -70,6 +70,7 @@ const en: Dictionary = {
     showAll: 'View all products',
     showMore: 'Show more',
     details: 'Details',
+    example: 'See an example',
     showLess: 'Show less',
     sectors: {
       education: 'Education',
@@ -88,6 +89,16 @@ const en: Dictionary = {
           'MPG website',
           'Application selection',
           'Application selection results',
+        ],
+      },
+      assistant: {
+        name: 'Smart assistant',
+        summary: 'Digital assistant that answers public questions on WhatsApp. Example: information at the EETFP-MPG school.',
+        modules: [
+          'Admissions, enrolment and programmes',
+          'School calendar and required documents',
+          'News, location and frequently asked questions',
+          'Access by WhatsApp or QR code',
         ],
       },
       fttp: {
@@ -140,10 +151,14 @@ const en: Dictionary = {
         title: 'Maintenance and support',
         description: 'Monitoring, fixes and improvements to your systems after go-live.',
       },
-      { title: 'Training', description: 'Helping your teams get to grips with the systems and tools.' },
       {
-        title: 'Project management and secretarial training',
-        description: 'MS Project and Notion for project management, Power BI for data analysis. Secretarial work with AI tools to improve productivity.',
+        title: 'Artificial intelligence',
+        description: 'Development of AI tools around your needs, such as intelligent assistants.',
+      },
+      {
+        title: 'Training',
+        description:
+          'Your teams trained on systems and tools: AI, project management (MS Project, Notion), data analysis (Power BI), secretarial work.',
       },
     ],
   },

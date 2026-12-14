@@ -391,3 +391,22 @@
     transition: none;
   }
 }
+
+/* Lien vers une page qui montre le produit en service. */
+.product__example {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product__example:hover {
+  color: var(--navy);
+}
+
+html[dir="rtl"] .product__example svg {
+  transform: scaleX(-1);
+}

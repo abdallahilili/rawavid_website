@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import {
+  BrainCircuit,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -7,7 +8,6 @@ import {
   Globe,
   GraduationCap,
   LifeBuoy,
-  ListChecks,
   Smartphone,
   type LucideIcon,
 } from 'lucide-react';
@@ -17,7 +17,7 @@ import SectionHeader from './ui/SectionHeader';
 import './Services.css';
 
 /** Icônes dans le même ordre que `t.services.items`. */
-const icons: readonly LucideIcon[] = [Globe, Smartphone, ClipboardList, Cloud, LifeBuoy, GraduationCap, ListChecks];
+const icons: readonly LucideIcon[] = [Globe, Smartphone, ClipboardList, Cloud, LifeBuoy, BrainCircuit, GraduationCap];
 
 /** Glissement horizontal minimal, en px, pour changer de fiche. */
 const SWIPE_MIN = 40;

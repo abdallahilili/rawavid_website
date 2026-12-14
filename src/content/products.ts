@@ -1,4 +1,6 @@
+import type { Locale } from '../i18n/locales';
 import {
+  Bot,
   Boxes,
   Cable,
   Car,
@@ -18,6 +20,7 @@ export type SectorId = 'education' | 'telecom' | 'transport' | 'commerce' | 'hea
 
 export type ProductId =
   | 'mpgSi'
+  | 'assistant'
   | 'kiraa'
   | 'fttp'
   | 'waslak'
@@ -34,11 +37,23 @@ export interface Product {
   id: ProductId;
   sector: SectorId;
   Icon: LucideIcon;
+  /** Page publique qui montre le produit en service, dans chaque langue. */
+  example?: Record<Locale, string>;
 }
 
 /** Ordre d'affichage. Les textes vivent dans les dictionnaires (`t.products.items[id]`). */
 export const products: readonly Product[] = [
   { id: 'mpgSi', sector: 'education', Icon: GraduationCap },
+  {
+    id: 'assistant',
+    sector: 'education',
+    Icon: Bot,
+    example: {
+      ar: 'https://eetfp-mpg.mr/ar/actualites/assistant-numerique-information-eetfp-mpg',
+      fr: 'https://eetfp-mpg.mr/fr/actualites/assistant-numerique-information-eetfp-mpg',
+      en: 'https://eetfp-mpg.mr/en/actualites/assistant-numerique-information-eetfp-mpg',
+    },
+  },
   { id: 'fttp', sector: 'telecom', Icon: Cable },
   { id: 'kiraa', sector: 'commerce', Icon: KeyRound },
   { id: 'waslak', sector: 'transport', Icon: Truck },

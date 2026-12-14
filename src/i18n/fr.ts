@@ -70,6 +70,7 @@ const fr: Dictionary = {
     showAll: 'Voir tous les produits',
     showMore: 'Voir plus',
     details: 'Détails',
+    example: 'Voir un exemple',
     showLess: 'Voir moins',
     sectors: {
       education: 'Éducation',
@@ -88,6 +89,16 @@ const fr: Dictionary = {
           'Site web MPG',
           'Sélection de dossiers',
           'Résultats de la sélection de dossiers',
+        ],
+      },
+      assistant: {
+        name: 'Assistant intelligent',
+        summary: "Assistant numérique qui répond aux questions du public sur WhatsApp. Exemple : l'information à l'école EETFP-MPG.",
+        modules: [
+          'Admissions, inscriptions et formations',
+          'Calendrier scolaire et documents requis',
+          'Actualités, localisation et questions fréquentes',
+          'Accès par WhatsApp ou QR code',
         ],
       },
       fttp: {
@@ -141,10 +152,14 @@ const fr: Dictionary = {
         title: 'Maintenance et support',
         description: 'Suivi, corrections et évolutions de vos systèmes après la mise en service.',
       },
-      { title: 'Formation', description: 'Prise en main des systèmes et des outils par vos équipes.' },
       {
-        title: 'Formation en gestion de projet et secrétariat',
-        description: 'MS Project et Notion pour la gestion de projet, Power BI pour l’analyse de données. Secrétariat avec les outils d’IA pour améliorer la productivité.',
+        title: 'Intelligence artificielle',
+        description: 'Développement d’outils d’IA selon vos besoins, comme des assistants intelligents.',
+      },
+      {
+        title: 'Formation',
+        description:
+          'Vos équipes formées aux systèmes et outils : IA, gestion de projet (MS Project, Notion), analyse de données (Power BI), secrétariat.',
       },
     ],
   },

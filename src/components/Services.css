@@ -61,6 +61,8 @@ html[dir="rtl"] .carousel {
   overflow: hidden;
   /* Le défilement vertical reste à la page, le glissement horizontal au carousel. */
   touch-action: pan-y;
+  /* La fiche centrale remplit la hauteur : sans cette marge, son liseré peut être rogné à une position fractionnaire. */
+  padding-block: 1px;
 }
 
 /* Toutes les fiches occupent la même case : la plus haute donne la hauteur, et chacune est décalée de sa propre largeur. */
