@@ -54,10 +54,11 @@ export default function Footer() {
       </div>
 
       <div className="container footer__legal t-small">
-        <span>{company.legalName[locale]}</span>
         <span>
-          © {new Date().getFullYear()} · {t.footer.rights}
+          © {new Date().getFullYear()} {company.legalName[locale]}
         </span>
+        <span aria-hidden="true">·</span>
+        <span>{t.footer.rights}</span>
       </div>
     </footer>
   );

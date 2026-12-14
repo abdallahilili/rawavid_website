@@ -22,8 +22,8 @@ export const company: {
   // Nom demandé par le client le 2026-12-14 (« الرقمية ») ; le guide et l'en-tête PDF écrivent encore « العامة ».
   legalName: {
     ar: 'شركة روافد للخدمات الرقمية — ش.ذ.م.م',
-    fr: 'Société Rawafid pour les services numériques — SARL',
-    en: 'Rawafid Digital Services Company — LLC',
+    fr: 'Rawafid Digital Services — SARL',
+    en: 'Rawafid Digital Services — SARL',
   },
   // L'en-tête ne donne l'adresse qu'en caractères latins ; « ILO-G » est reproduit tel quel dans les trois langues.
   address: {

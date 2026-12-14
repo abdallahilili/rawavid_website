@@ -91,7 +91,7 @@ const en: Dictionary = {
         ],
       },
       fttp: {
-        name: 'FTTP field maintenance',
+        name: 'FTTH field maintenance',
         summary: 'On-site maintenance system for a telecommunications and fibre-optic network service provider.',
         modules: [
           'Distribution of the programme to teams',

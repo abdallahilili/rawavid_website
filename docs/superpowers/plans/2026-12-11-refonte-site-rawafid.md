@@ -68,7 +68,7 @@
 **Fichiers :** créer `Partners`, `Products`, `Services`, `Process`, `Technologies`, `FAQ`, `Contact` (+ CSS) ; modifier `src/App.tsx` ; supprimer les anciens composants et hooks WebGL.
 
 - [x] Partners : 7 tuiles, nom sous chaque logo.
-- [x] Products : 12 cartes, filtre par secteur (`aria-pressed`), modules listés pour le Système d'information MPG et la maintenance FTTP.
+- [x] Products : 12 cartes, filtre par secteur (`aria-pressed`), modules listés pour le Système d'information MPG et la maintenance FTTH.
 - [x] Contact : si `company.email` est vide, pas de formulaire ; sinon soumission = `mailto:` avec sujet et corps encodés.
 - [x] Supprimer `Stats`, `Testimonials`, `WhyUs`, `DotParticleCanvas`, `FluidCursorCanvas`, `useFluidCursor`, `ScrollToTop`, `public/img/`.
 
