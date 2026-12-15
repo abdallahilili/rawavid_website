@@ -17,7 +17,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--navy);
-  font: 400 16px/28px var(--font-sans);
+  font: 400 16px/28px var(--font-text);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -95,7 +95,27 @@ button {
   white-space: nowrap;
 }
 
-/* Typographie (échelle du guide, adaptée aux petits écrans) */
+/* Typographie (échelle du guide, adaptée aux petits écrans). Titres en Serif Display, sauf les petits intertitres. */
+h1,
+h2,
+h3,
+.t-display,
+.t-h1,
+.t-h2,
+.faq__q {
+  font-family: var(--font-display);
+}
+
+/* Lettres étirées de Thmanyah (الحروف المرسلة) : variantes stylistiques, désactivées par défaut dans la police. */
+html[lang="ar"] :is(h1, h2, h3, .t-display, .t-h1, .t-h2, .faq__q) {
+  font-feature-settings: "salt" 1;
+}
+
+html[lang] :is(.tech__label, .footer__heading, .step__title) {
+  font-family: var(--font-text);
+  font-feature-settings: normal;
+}
+
 .t-display {
   font-size: clamp(40px, 6vw, 72px);
   line-height: 1.12;

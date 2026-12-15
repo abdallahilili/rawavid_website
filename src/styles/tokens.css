@@ -31,7 +31,8 @@
   --radius-md: 16px;
 
   /* Typographie */
-  --font-sans: "Alexandria", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-text: "Thmanyah Serif Text", "Noto Naskh Arabic", Georgia, serif;
+  --font-display: "Thmanyah Serif Display", "Noto Naskh Arabic", Georgia, serif;
   --font-logo: "Cairo", "Noto Sans Arabic", system-ui, sans-serif; /* Le logo garde la police du guide. */
 
   /* Mise en page */
